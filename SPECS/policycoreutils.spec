@@ -1,13 +1,13 @@
 %global	libauditver	2.1.3-4
 %global libsepolver	2.1.9-1
 %global	libsemanagever	2.1.10-1
-%global	libselinuxver	2.1.13-1
-%global	sepolgenver	1.1.9
+%global	libselinuxver	2.2.1-1
+%global	sepolgenver	1.2.1
 
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
-Version: 2.1.14
-Release: 88%{?dist}
+Version: 2.2.5
+Release: 11%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # Based on git repository with tag 20101221
@@ -16,10 +16,12 @@ Source1:git://oss.tresys.com/git/selinux/sepolgen-%{sepolgenver}.tgz
 URL:	 http://www.selinuxproject.org
 Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
-Source4: sepolicy-help.tgz
+Source4: sepolicy-icons.tgz
 Patch:	 policycoreutils-rhat.patch
-Patch1:	 policycoreutils-sepolgen.patch
+Patch1:	 policycoreutils-po.patch
 Patch2:	 policycoreutils-matchbox.patch
+Patch3:  policycoreutils-semanage-range.patch
+Patch4:  policycoreutils-run_init.patch
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3
 Provides: /sbin/fixfiles
@@ -50,8 +52,11 @@ to switch roles.
 %prep
 %setup -q -a 1
 %patch -p2 -b .rhat
-%patch1 -p2 -b .sepolgen -d sepolgen-%{sepolgenver}
+#%patch1 -p2 -b .sepolgen -d sepolgen-%{sepolgenver}
+%patch1 -p1 -b .po_rhel7
 %patch2 -p1 -b .matchbox
+%patch3 -p1 -b .semanage-range
+%patch4 -p2 -b .run_init
 cp %{SOURCE3} gui/
 tar xvf %{SOURCE4}
 
@@ -81,6 +86,10 @@ rm -f %{buildroot}/usr/share/man/ru/man8/genhomedircon.8.gz
 rm -f %{buildroot}/usr/share/man/ru/man8/open_init_pty.8.gz
 rm -f %{buildroot}/usr/share/man/man8/open_init_pty.8
 rm -f %{buildroot}/usr/sbin/open_init_pty
+rm -f %{buildroot}/usr/sbin/run_init
+rm -f %{buildroot}/usr/share/man/ru/man8/run_init.8*
+rm -f %{buildroot}/usr/share/man/man8/run_init.8*
+rm -f %{buildroot}/etc/pam.d/run_init*
 
 ln -sf /usr/share/system-config-selinux/polgengui.py %{buildroot}%{_bindir}/selinux-polgengui
 
@@ -107,9 +116,9 @@ Group:	 System Environment/Base
 Requires:policycoreutils = %{version}-%{release}
 Requires:libsemanage-python >= %{libsemanagever} libselinux-python libcgroup
 Requires:audit-libs-python >=  %{libauditver}
-Requires(pre): python >= 2.6
 Obsoletes: policycoreutils < 2.0.61-2
-Requires: python-IPy yum
+Requires: python-IPy
+Requires: checkpolicy
 
 %description python
 The policycoreutils-python package contains the management tools use to manage
@@ -123,14 +132,17 @@ an SELinux environment.
 %{_bindir}/audit2why
 %{_mandir}/man1/audit2allow.1*
 %{_mandir}/ru/man1/audit2allow.1*
+%{_bindir}/semodule_package
+%{_mandir}/man8/semodule_package.8*
+%{_mandir}/ru/man8/semodule_package.8*
 %{_mandir}/man1/audit2why.1*
-%{python_sitearch}/seobject.py*
+%dir %{python_sitelib}/seobject
+%{python_sitelib}/seobject/__init__.py*
+%{python_sitelib}/seobject*.egg-info
 %{python_sitearch}/sepolgen
 %dir %{python_sitearch}/sepolicy
 %{python_sitearch}/sepolicy/*so
 %{python_sitearch}/sepolicy/templates
-%dir %{python_sitearch}/sepolicy/help
-%{python_sitearch}/sepolicy/help/*
 %{python_sitearch}/sepolicy/__init__.py*
 %{python_sitearch}/sepolicy/booleans.py*
 %{python_sitearch}/sepolicy/communicate.py*
@@ -149,10 +161,6 @@ an SELinux environment.
 %{_mandir}/man8/sandbox.8*
 %{_mandir}/man8/semanage*.8*
 %{_mandir}/ru/man8/semanage.8*
-%{_datadir}/system-config-selinux/selinux_server.py
-%{_datadir}/dbus-1/system-services/org.selinux.service
-%{_datadir}/polkit-1/actions/org.selinux.policy
-%{_datadir}/polkit-1/actions/org.selinux.config.policy
 %{_datadir}/bash-completion/completions/semanage
 %{_datadir}/bash-completion/completions/setsebool
 
@@ -160,8 +168,7 @@ an SELinux environment.
 Summary: SELinux policy core policy devel utilities
 Group:	 System Environment/Base
 Requires: policycoreutils-python = %{version}-%{release}
-Requires: /usr/bin/make
-Requires: checkpolicy
+Requires: /usr/bin/make yum
 Requires: selinux-policy-devel
 
 %description devel
@@ -185,6 +192,17 @@ The policycoreutils-devel package contains the management tools use to develop p
 %{_mandir}/man8/sepolicy-manpage.8*
 %{_mandir}/man8/sepolicy-transition.8*
 %{_usr}/share/bash-completion/completions/sepolicy
+%{_bindir}/semodule_deps
+%{_bindir}/semodule_expand
+%{_bindir}/semodule_link
+%{_bindir}/semodule_unpackage
+%{_mandir}/man8/semodule_deps.8*
+%{_mandir}/ru/man8/semodule_deps.8*
+%{_mandir}/man8/semodule_expand.8*
+%{_mandir}/ru/man8/semodule_expand.8*
+%{_mandir}/man8/semodule_link.8*
+%{_mandir}/ru/man8/semodule_link.8*
+%{_mandir}/man8/semodule_unpackage.8*
 
 %package sandbox
 Summary: SELinux sandbox utilities
@@ -192,7 +210,6 @@ Group:	 System Environment/Base
 Requires: policycoreutils-python = %{version}-%{release}
 Requires: xorg-x11-server-Xephyr >= 1.14.1-2 /usr/bin/rsync /usr/bin/xmodmap
 Requires: matchbox-window-manager
-BuildRequires: matchbox-window-manager
 BuildRequires: libcap-ng-devel
 
 %description sandbox
@@ -218,7 +235,6 @@ or level of a logged in user.
 
 %files newrole
 %attr(0755,root,root) %caps(cap_dac_read_search,cap_setpcap,cap_audit_write,cap_sys_admin,cap_fowner,cap_chown,cap_dac_override=pe) %{_bindir}/newrole
-
 %{_mandir}/man1/newrole.1.gz
 %config(noreplace) %{_sysconfdir}/pam.d/newrole
 
@@ -246,11 +262,19 @@ system-config-selinux is a utility for managing the SELinux environment
 %{_datadir}/system-config-selinux/system-config-selinux.png
 %{_datadir}/system-config-selinux/*.py*
 %{_datadir}/system-config-selinux/*.glade
+%dir %{python_sitearch}/sepolicy/help
+%{python_sitearch}/sepolicy/help/*
 %{python_sitearch}/sepolicy/gui.py*
 %{python_sitearch}/sepolicy/sepolicy.glade
+%{_datadir}/icons/hicolor/*/apps/sepolicy.png
+%{_datadir}/pixmaps/sepolicy.png
 %{_mandir}/man8/system-config-selinux.8*
 %{_mandir}/man8/selinux-polgengui.8*
 %{_mandir}/man8/sepolicy-gui.8*
+%{_datadir}/system-config-selinux/selinux_server.py
+%{_datadir}/dbus-1/system-services/org.selinux.service
+%{_datadir}/polkit-1/actions/org.selinux.policy
+%{_datadir}/polkit-1/actions/org.selinux.config.policy
 
 %post gui
 /bin/touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
@@ -268,42 +292,24 @@ fi
 %{_sbindir}/restorecon
 %{_sbindir}/fixfiles
 %{_sbindir}/setfiles
-%{_sbindir}/run_init
 %{_sbindir}/load_policy
 %{_sbindir}/genhomedircon
 %{_sbindir}/setsebool
 %{_sbindir}/semodule
 %{_sbindir}/sestatus
 %{_bindir}/secon
-%{_bindir}/semodule_deps
-%{_bindir}/semodule_expand
-%{_bindir}/semodule_link
-%{_bindir}/semodule_package
-%{_bindir}/semodule_unpackage
 %config(noreplace) %{_sysconfdir}/sestatus.conf
-%config(noreplace) %{_sysconfdir}/pam.d/run_init
 # selinux-policy Requires: policycoreutils, so we own this set of directories and our files within them
 %{_mandir}/man5/selinux_config.5.gz
 %{_mandir}/man5/sestatus.conf.5.gz
 %{_mandir}/man8/fixfiles.8*
 %{_mandir}/ru/man8/fixfiles.8*
-%{_mandir}/man8/run_init.8*
-%{_mandir}/ru/man8/run_init.8*
 %{_mandir}/man8/load_policy.8*
 %{_mandir}/ru/man8/load_policy.8*
 %{_mandir}/man8/restorecon.8*
 %{_mandir}/ru/man8/restorecon.8*
 %{_mandir}/man8/semodule.8*
 %{_mandir}/ru/man8/semodule.8*
-%{_mandir}/man8/semodule_deps.8*
-%{_mandir}/ru/man8/semodule_deps.8*
-%{_mandir}/man8/semodule_expand.8*
-%{_mandir}/ru/man8/semodule_expand.8*
-%{_mandir}/man8/semodule_link.8*
-%{_mandir}/ru/man8/semodule_link.8*
-%{_mandir}/man8/semodule_package.8*
-%{_mandir}/man8/semodule_unpackage.8*
-%{_mandir}/ru/man8/semodule_package.8*
 %{_mandir}/man8/sestatus.8*
 %{_mandir}/ru/man8/sestatus.8*
 %{_mandir}/man8/setfiles.8*
@@ -346,6 +352,168 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Fri Apr 4 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-11
+- One more time
+- Update Translations
+Resolves: #1030373
+
+* Mon Mar 31 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-10
+- Update Translations
+Resolves: #1030373
+
+* Mon Mar 31 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-9
+- Update Translations
+Resolves: #1030373
+
+* Mon Mar 24 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-8
+- Update Translations
+Resolves: #1030373
+
+* Sun Mar 16 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-7
+- yum should not be required for -python package
+
+* Wed Feb 26 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-6
+Fix spec file to remove run_init which is no longer used because of systemd
+Resolves:#825725
+
+* Thu Jan 30 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-5
+- Remove default s0 range from semanage-login command. It is handled in seobject.py.
+Resolves:#1028106
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.2.5-4
+- Mass rebuild 2014-01-24
+
+* Thu Jan 16 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-3
+- Add Miroslav patch to
+- Fix previously_modified_initialize() to show modified changes properly for all selections
+Resolves: #1049977
+
+* Wed Jan 8 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-2
+- Do not require /usr/share/selinux/devel/Makefile to build permissive domains
+
+* Mon Jan 6 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-1
+- Fix Mass Rebuild problems
+- Update to upstream 
+	* Ignore selevel/serange if MLS is disabled from Sven Vermeulen.
+Resolves: #1043489
+
+* Fri Jan 3 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.4-8
+- Update Tranlations
+- Patch from Yuri Chornoivan to fix typos
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.2.4-7
+- Mass rebuild 2013-12-27
+
+* Fri Dec 20 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-6
+- Fix sepolicy gui selection for advanced screen
+- Update Translations
+- Move requires checkpolicy requirement into policycoreutils-python
+Resolves: #1043489
+
+* Mon Dec 16 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-5
+- Fix semanage man page description of import command
+- Fix policy kit file to allow changing to permissive mode
+
+* Mon Dec 16 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-4
+- Fix broken dependencies.
+
+* Fri Dec 13 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-3
+- Break out python3 code into separate package
+
+* Fri Dec 6 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-2
+- Add mgrepl patch
+-   ptrace should be a part of deny_ptrace boolean in TEMPLATETYPE_admin
+
+* Tue Dec 3 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.4-1
+- Update to upstream 
+	* Revert automatic setting of serange and seuser in seobject; was breaking non-MLS systems.
+- Add patches for sepolicy gui from mgrepl to
+  Fix advanced_item_button_push() to allow to select an application in advanced search menu
+  Fix previously_modified_initialize() to show modified changes properly for all selections
+
+
+* Fri Nov 22 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.3-1
+- Update to upstream 
+	* Apply polkit check on all dbus interfaces and restrict to active user from Dan Walsh.
+	* Fix typo in sepolicy gui dbus.relabel_on_boot call from Dan Walsh.
+- Apply Miroslav Grepl patch to fix TEMPLATETYPE_domtrans description in sepolicy generate
+
+* Wed Nov 20 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.2-2
+- Fix selinux-polgengui, get_all_modules call
+
+* Fri Nov 15 2013 Dan Walsh <dwalsh@redhat.com> - 2.2.2-1
+Resolves: #1002529
+Resolves: #924105
+Resolves: #918140
+Resolves: #1028096
+
+- Speed up startup time of sepolicy gui
+- Clean up ports screen to only show enabled ports.
+- Update to upstream 
+	* Remove import policycoreutils.default_encoding_utf8 from semanage from Dan Walsh.
+	* Make yum/extract_rpms optional for sepolicy generate from Dan Walsh.
+	* Add test suite for audit2allow and sepolgen-ifgen from Dan Walsh.
+
+* Wed Nov 13 2013 Dan Walsh <dwalsh@redhat.com> - 2.2-2
+- Shift around some of the files to more appropriate packages.
+        * semodule_* packages are required for devel.
+
+* Wed Nov 13 2013 Dan Walsh <dwalsh@redhat.com> - 2.2-1
+- Update to upstream 
+	* Properly build the swig exception file from Laurent Bigonville.
+	* Fix man pages from Laurent Bigonville.
+	* Support overriding PATH and INITDIR in Makefile from Laurent Bigonville.
+	* Fix LDFLAGS usage from Laurent Bigonville.
+	* Fix init_policy warning from Laurent Bigonville.
+	* Fix semanage logging from Laurent Bigonville.
+	* Open newrole stdin as read/write from Sven Vermeulen.
+	* Fix sepolicy transition from Sven Vermeulen.
+	* Support overriding CFLAGS from Simon Ruderich.
+	* Create correct man directory for run_init from Russell Coker.
+	* restorecon GLOB_BRACE change from Michal Trunecka.
+	* Extend audit2why to report additional constraint information.
+	* Catch IOError errors within audit2allow from Dan Walsh.
+	* semanage export/import fixes from Dan Walsh.
+	* Improve setfiles progress reporting from Dan Walsh.
+	* Document setfiles -o option in usage from Dan Walsh.
+	* Change setfiles to always return -1 on failure from Dan Walsh.
+	* Improve setsebool error r eporting from Dan Walsh.
+	* Major overhaul of gui from Dan Walsh.
+	* Fix sepolicy handling of non-MLS policy from Dan Walsh.
+	* Support returning type aliases from Dan Walsh.
+	* Add sepolicy tests from Dan Walsh.
+	* Add org.selinux.config.policy from Dan Walsh.
+	* Improve range and user input checking by semanage from Dan Walsh.
+	* Prevent source or target arguments that end with / for substitutions from Dan Walsh.
+	* Allow use of <<none>> for semanage fcontext from Dan Walsh.
+        * Report customized user levels from Dan Walsh.
+	* Support deleteall for restoring disabled modules from Dan Walsh.
+	* Improve semanage error reporting from Dan Walsh.
+	* Only list disabled modules for module locallist from Dan Walsh.
+	* Fix logging from Dan Walsh.
+	* Define new constants for file type character codes from Dan Walsh.
+	* Improve bash completions from Dan Walsh.
+	* Convert semanage to argparse from Dan Walsh (originally by Dave Quigley).
+	* Add semanage tests from Dan Walsh.
+	* Split semanage man pages from Dan Walsh.
+	* Move bash completion scripts from Dan Walsh.
+	* Replace genhomedircon script with a link to semodule from Dan Walsh.
+	* Fix fixfiles from Dan Walsh.
+	* Add support for systemd service for restorecon from Dan Walsh.
+	* Spelling corrections from Dan Walsh.
+	* Improve sandbox support for home dir symlinks and file caps from Dan Walsh.
+	* Switch sandbox to openbox window manager from Dan Walsh.
+	* Coalesce audit2why and audit2allow from Dan Walsh.
+	* Change audit2allow to append to output file from Dan Walsh.
+	* Update translations from Dan Walsh.
+	* Change audit2why to use selinux_current_policy_path from Dan Walsh.
+
+* Tue Nov 12 2013 Dan Walsh <dwalsh@redhat.com> - 2.1.14-89
+- Update to latest sepolicy tool chain.
+- Document semodule -P
+- Verify input to semanage permissive -a is a valid domain.
+- Assigning login user with semanage login, range should default to user record
+
 * Wed Oct 16 2013 Dan Walsh <dwalsh@redhat.com> - 2.1.14-88
 - Cleanup errors found by pychecker
 - Apply patch from Michal Trunecka to allow restorecon to handle {} in globs

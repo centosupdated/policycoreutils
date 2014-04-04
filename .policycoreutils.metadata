@@ -1,5 +1,5 @@
+d849fa76cc3ef4a26047d8a69fef3a55d2f3097f SOURCES/sepolicy-icons.tgz
+f6b135445163cc72f0e287ebcc904690d94704c2 SOURCES/sepolgen-1.2.1.tgz
 be6e4cb77bb89b98ecb246f03780389b30646198 SOURCES/policycoreutils_man_ru2.tar.bz2
-17f8cf129aa1d884a312e14bbba89fd7b843e157 SOURCES/sepolicy-help.tgz
-6594140e549c74e26b1ef15d5865ad3ad465b29a SOURCES/policycoreutils-2.1.14.tgz
-3745a50b60b2e46d8cfddb1774e351a0bf5357ec SOURCES/sepolgen-1.1.9.tgz
+c3925c717e841c8ec7282a474796d61caeacf5e0 SOURCES/policycoreutils-2.2.5.tgz
 611a5d497efaddd45ec0dcc3e9b2e5b0f81ebc41 SOURCES/system-config-selinux.png
