@@ -7,7 +7,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.2.5
-Release: 11%{?dist}
+Release: 11%{?dist}.1
 License: GPLv2
 Group:	 System Environment/Base
 # Based on git repository with tag 20101221
@@ -22,6 +22,7 @@ Patch1:	 policycoreutils-po.patch
 Patch2:	 policycoreutils-matchbox.patch
 Patch3:  policycoreutils-semanage-range.patch
 Patch4:  policycoreutils-run_init.patch
+Patch5:  0001-Make-selinux-policy-build-working-also-on-another-arch.patch
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3
 Provides: /sbin/fixfiles
@@ -57,6 +58,7 @@ to switch roles.
 %patch2 -p1 -b .matchbox
 %patch3 -p1 -b .semanage-range
 %patch4 -p2 -b .run_init
+%patch5 -p2 -b .build-working
 cp %{SOURCE3} gui/
 tar xvf %{SOURCE4}
 
@@ -352,6 +354,10 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Fri Aug 29 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-11.el7_0.1
+- Make selinux-policy build working also on another architectures related to sepolicy-manpage generate
+Resolves:#1135434
+
 * Fri Apr 4 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-11
 - One more time
 - Update Translations
