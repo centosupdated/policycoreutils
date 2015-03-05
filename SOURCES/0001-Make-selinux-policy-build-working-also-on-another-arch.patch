@@ -1,4 +1,4 @@
-From ebe08cf927d75a7546d649fcaa73e1af5996150b Mon Sep 17 00:00:00 2001
+From af90a0d65e013c59e0589d348d67ec26adb0cf66 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Fri, 13 Jun 2014 08:21:26 +0200
 Subject: [PATCH] Make selinux-policy build working also on another
@@ -69,5 +69,5 @@ index 1765b1c..ecb4461 100755
  <table><tr>
  <td valign="middle">
 -- 
-2.0.4
+2.0.0
 

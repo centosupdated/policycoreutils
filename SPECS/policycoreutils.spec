@@ -7,7 +7,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.2.5
-Release: 11%{?dist}.1
+Release: 15%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # Based on git repository with tag 20101221
@@ -23,6 +23,15 @@ Patch2:	 policycoreutils-matchbox.patch
 Patch3:  policycoreutils-semanage-range.patch
 Patch4:  policycoreutils-run_init.patch
 Patch5:  0001-Make-selinux-policy-build-working-also-on-another-arch.patch
+Patch6:  0002-semanage-man-page-1084390.patch
+Patch7:  0003-sandbox-x-1112811.patch
+Patch8:  0004-sepolicy-interface-1075023.patch
+Patch9:  0005-fixfiles-exclude-dirs-1082676.patch
+Patch10: 0006-restorecon-1082956.patch
+Patch11: 0007-semanage-man-subpages-s-STORE-to-S-STORE.patch
+Patch12: 0008-fix-semanage-help-message-to-S-STORE.patch
+Patch13: 0009-Fix-sepolicy.search-to-get-good-results-everytime.patch
+
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3
 Provides: /sbin/fixfiles
@@ -59,6 +68,14 @@ to switch roles.
 %patch3 -p1 -b .semanage-range
 %patch4 -p2 -b .run_init
 %patch5 -p2 -b .build-working
+%patch6 -p2 -b .1084390
+%patch7 -p2 -b .1112811
+%patch8 -p2 -b .1075023
+%patch9 -p2 -b .1082676
+%patch10 -p2 -b .1082956
+%patch11 -p2 -b .1085246
+%patch12 -p2 -b .1085246
+%patch13 -p2 -b .1092356
 cp %{SOURCE3} gui/
 tar xvf %{SOURCE4}
 
@@ -354,9 +371,29 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
-* Fri Aug 29 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-11.el7_0.1
+* Mon Nov 10 2014 Miroslav Grepl <mgrepl@redhat.com> 2.2.5-15
+- Fix sepolicy.search() to get good results everytime.
+Resolves:#1092356
+
+* Mon Oct 20 2014 Petr Lautrbach <plautrba@redhat.com> 2.2.5-14
+- Fix semanage's man pages and help output
+Resolves: #1085246
+
+* Mon Sep 29 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-13
+- If the user attempts to restorecon the label of a file that does not exist, do not report this as an error
+Resolves:#1082956
+- Make fixfiles_exclude_dirs working if there is a substituion for the given directory
+Resolves:#1082676
+- Add ability to list the actual active modules
+Resolves:#1075023
+- Update XDG_RUNTIME_DIR directory
+Resolves:#1112811
+- Fix semanage man page to talk about  semanage-* (8) man pages.
+Resolves:#1084390
+
+* Fri Jun 13 2014 Miroslav Grepl <mgrepl@redhat.com> - 2.2.5-12
 - Make selinux-policy build working also on another architectures related to sepolicy-manpage generate
-Resolves:#1135434
+Resolves:#1103292
 
 * Fri Apr 4 2014 Dan Walsh <dwalsh@redhat.com> - 2.2.5-11
 - One more time

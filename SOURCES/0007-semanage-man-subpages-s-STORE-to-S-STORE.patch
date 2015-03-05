@@ -1,0 +1,109 @@
+From 07feb4a90ecfa181d449698d4a6c90574205b1f9 Mon Sep 17 00:00:00 2001
+From: Jan Chaloupka <jchaloup@redhat.com>
+Date: Tue, 26 Aug 2014 08:59:33 +0200
+Subject: [PATCH 7/8] semanage man subpages -s STORE to -S STORE
+
+---
+ policycoreutils/semanage/semanage-boolean.8   | 2 +-
+ policycoreutils/semanage/semanage-fcontext.8  | 2 +-
+ policycoreutils/semanage/semanage-interface.8 | 2 +-
+ policycoreutils/semanage/semanage-login.8     | 2 +-
+ policycoreutils/semanage/semanage-node.8      | 2 +-
+ policycoreutils/semanage/semanage-port.8      | 2 +-
+ policycoreutils/semanage/semanage-user.8      | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/policycoreutils/semanage/semanage-boolean.8 b/policycoreutils/semanage/semanage-boolean.8
+index 4195d50..fe1adec 100644
+--- a/policycoreutils/semanage/semanage-boolean.8
++++ b/policycoreutils/semanage/semanage-boolean.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ semanage boolean\- SELinux Policy Management boolean tool
+ .SH "SYNOPSIS"
+-.B semanage boolean [\-h] [\-n] [\-N] [\-s STORE] [  \-\-extract  | \-\-deleteall  | \-\-list [\-C] | \-\-modify ( \-\-on | \-\-off ) boolean  ]
++.B semanage boolean [\-h] [\-n] [\-N] [\-S STORE] [  \-\-extract  | \-\-deleteall  | \-\-list [\-C] | \-\-modify ( \-\-on | \-\-off ) boolean  ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+diff --git a/policycoreutils/semanage/semanage-fcontext.8 b/policycoreutils/semanage/semanage-fcontext.8
+index 7369af7..974e926 100644
+--- a/policycoreutils/semanage/semanage-fcontext.8
++++ b/policycoreutils/semanage/semanage-fcontext.8
+@@ -3,7 +3,7 @@
+ semanage fcontext\- SELinux Policy Management file context tool
+ 
+ .SH "SYNOPSIS"
+-.B semanage fcontext [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add ( \-t TYPE \-f FTYPE \-r RANGE \-s SEUSER | \-e EQUAL ) FILE_SPEC ) | \-\-delete ( \-t TYPE \-f FTYPE | \-e EQUAL ) FILE_SPEC ) | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify ( \-t TYPE \-f FTYPE \-r RANGE \-s SEUSER | \-e EQUAL ) FILE_SPEC ) ]
++.B semanage fcontext [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add ( \-t TYPE \-f FTYPE \-r RANGE \-s SEUSER | \-e EQUAL ) FILE_SPEC ) | \-\-delete ( \-t TYPE \-f FTYPE | \-e EQUAL ) FILE_SPEC ) | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify ( \-t TYPE \-f FTYPE \-r RANGE \-s SEUSER | \-e EQUAL ) FILE_SPEC ) ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+diff --git a/policycoreutils/semanage/semanage-interface.8 b/policycoreutils/semanage/semanage-interface.8
+index c9dd59c..e8e7133 100644
+--- a/policycoreutils/semanage/semanage-interface.8
++++ b/policycoreutils/semanage/semanage-interface.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ .B semanage interface\- SELinux Policy Management network interface tool
+ .SH "SYNOPSIS"
+-.B semanage interface [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add \-t TYPE \-r RANGE interface | \-\-delete interface | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-t TYPE \-r RANGE interface ]
++.B semanage interface [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add \-t TYPE \-r RANGE interface | \-\-delete interface | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-t TYPE \-r RANGE interface ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+diff --git a/policycoreutils/semanage/semanage-login.8 b/policycoreutils/semanage/semanage-login.8
+index 78a0ecb..c638184 100644
+--- a/policycoreutils/semanage/semanage-login.8
++++ b/policycoreutils/semanage/semanage-login.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ .B semanage login\- SELinux Policy Management linux user to SELinux User mapping tool
+ .SH "SYNOPSIS"
+-.B semanage login [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add \-s SEUSER \-r RANGE LOGIN | \-\-delete LOGIN | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-s SEUSER \-r RANGE LOGIN ]
++.B semanage login [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add \-s SEUSER \-r RANGE LOGIN | \-\-delete LOGIN | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-s SEUSER \-r RANGE LOGIN ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+diff --git a/policycoreutils/semanage/semanage-node.8 b/policycoreutils/semanage/semanage-node.8
+index 75c2d30..f50bbe7 100644
+--- a/policycoreutils/semanage/semanage-node.8
++++ b/policycoreutils/semanage/semanage-node.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ .B semanage node\- SELinux Policy Management node mapping tool
+ .SH "SYNOPSIS"
+-.B semanage node [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add \-M NETMASK \-p PROTOCOL \-t TYPE \-r RANGE node | \-\-delete \-M NETMASK \-p PROTOCOL node | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-M NETMASK \-p PROTOCOL \-t TYPE \-r RANGE node ]
++.B semanage node [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add \-M NETMASK \-p PROTOCOL \-t TYPE \-r RANGE node | \-\-delete \-M NETMASK \-p PROTOCOL node | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-M NETMASK \-p PROTOCOL \-t TYPE \-r RANGE node ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+diff --git a/policycoreutils/semanage/semanage-port.8 b/policycoreutils/semanage/semanage-port.8
+index cd0a1b4..7024ab9 100644
+--- a/policycoreutils/semanage/semanage-port.8
++++ b/policycoreutils/semanage/semanage-port.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ .B semanage port\- SELinux Policy Management port mapping tool
+ .SH "SYNOPSIS"
+-.B semanage port [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add \-t TYPE \-p PROTOCOL \-r RANGE port_name | port_range | \-\-delete \-p PROTOCOL port_name | port_range | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-t TYPE \-p PROTOCOL \-r RANGE port_name | port_range ]
++.B semanage port [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add \-t TYPE \-p PROTOCOL \-r RANGE port_name | port_range | \-\-delete \-p PROTOCOL port_name | port_range | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify \-t TYPE \-p PROTOCOL \-r RANGE port_name | port_range ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources.  semanage port controls the port number to port type defitions.
+diff --git a/policycoreutils/semanage/semanage-user.8 b/policycoreutils/semanage/semanage-user.8
+index 7259ea9..c437a78 100644
+--- a/policycoreutils/semanage/semanage-user.8
++++ b/policycoreutils/semanage/semanage-user.8
+@@ -2,7 +2,7 @@
+ .SH "NAME"
+ .B semanage user\- SELinux Policy Management SELinux User mapping tool
+ .SH "SYNOPSIS"
+-.B  semanage user [\-h] [\-n] [\-N] [\-s STORE] [ \-\-add ( \-L LEVEL \-R ROLES \-r RANGE \-s SEUSER selinux_name) | \-\-delete selinux_name | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify ( \-L LEVEL \-R ROLES \-r RANGE \-s SEUSER selinux_name ) ]
++.B  semanage user [\-h] [\-n] [\-N] [\-S STORE] [ \-\-add ( \-L LEVEL \-R ROLES \-r RANGE \-s SEUSER selinux_name) | \-\-delete selinux_name | \-\-deleteall  | \-\-extract  | \-\-list [\-C] | \-\-modify ( \-L LEVEL \-R ROLES \-r RANGE \-s SEUSER selinux_name ) ]
+ 
+ .SH "DESCRIPTION"
+ semanage is used to configure certain elements of
+-- 
+2.1.0
+
