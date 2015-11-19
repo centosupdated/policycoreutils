@@ -1,0 +1,21 @@
+commit 9454d7dde9ee382858dd23e7e4ff03738a158b9e
+Author: Petr Lautrbach <plautrba@redhat.com>
+Date:   Thu Jul 9 10:07:09 2015 +0200
+
+    Fix typo in semanage args for minimum policy store
+    
+    Resolves: rhbz#1208797
+
+diff --git a/semanage/semanage b/semanage/semanage
+index 27d0571..920f308 100644
+--- a/semanage/semanage
++++ b/semanage/semanage
+@@ -793,7 +793,7 @@ def createCommandParser():
+ 
+ def make_io_args(args):
+     # import/export backward compability
+-    args_origin = ["-S", "-o", "-i", "targeted", "minumum", "mls"]
++    args_origin = ["-S", "-o", "-i", "targeted", "minimum", "mls"]
+     args_file = []
+     args_ie = []
+     args_subcommand = []

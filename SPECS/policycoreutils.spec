@@ -7,7 +7,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.2.5
-Release: 15%{?dist}
+Release: 20%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # Based on git repository with tag 20101221
@@ -31,6 +31,18 @@ Patch10: 0006-restorecon-1082956.patch
 Patch11: 0007-semanage-man-subpages-s-STORE-to-S-STORE.patch
 Patch12: 0008-fix-semanage-help-message-to-S-STORE.patch
 Patch13: 0009-Fix-sepolicy.search-to-get-good-results-everytime.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1186640
+Patch14: 0010-Cover-file_context.XXX.homedir.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1206769
+Patch15: 0011-semanage-Use-OrderedDict-for-list-of-fcontexts.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1186648
+Patch16: 0012-Fix-handling-of-Forking-daemon-to-allow-systemd-to-h.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1208797
+Patch17: 0013-Fix-typo-in-semanage-args-for-minimum-policy-store.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1188360
+Patch18: 0014-Allow-to-define-sock-file-in-etc-directory.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1268813
+Patch19: 0015-seunshare-Try-to-use-setcurrent-before-setexec.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3
@@ -76,6 +88,13 @@ to switch roles.
 %patch11 -p2 -b .1085246
 %patch12 -p2 -b .1085246
 %patch13 -p2 -b .1092356
+%patch14 -p1 -b .1186640
+%patch15 -p1 -b .1206769
+%patch16 -p1 -b .1186648
+%patch17 -p1 -b .1208797
+%patch18 -p1 -b .1188360
+%patch19 -p2 -b .1268813
+
 cp %{SOURCE3} gui/
 tar xvf %{SOURCE4}
 
@@ -371,6 +390,31 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Tue Oct 06 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-20
+- seunshare: Try to use setcurrent before setexec
+Resolves: rhbz#1268813
+
+* Wed Aug 19 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-19
+- Revert previous changes
+
+* Fri Jul 10 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-18
+- fixfiles: Fix several spellcheck warnings
+
+* Thu Jul 09 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-17
+- Fix handling of Forking daemon, to allow systemd to handle it better
+Resolves: rhbz#1186648
+- Fix typo in semanage args for minimum policy store
+Resolves: rhbz#1208797
+- Allow to define sock file in /etc directory
+Resolves: rhbz#1188360
+
+* Tue Jul 07 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-16
+- semanage: Use OrderedDict for list of fcontexts
+Resolves: rhbz#1206769
+- fixfiles: Cover file_context.XXX.homedir
+Resolves: rhbz#1186640
+
+
 * Mon Nov 10 2014 Miroslav Grepl <mgrepl@redhat.com> 2.2.5-15
 - Fix sepolicy.search() to get good results everytime.
 Resolves:#1092356
