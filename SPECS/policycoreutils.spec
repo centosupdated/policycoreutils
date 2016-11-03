@@ -1,48 +1,26 @@
 %global	libauditver	2.1.3-4
-%global libsepolver	2.1.9-1
-%global	libsemanagever	2.1.10-1
-%global	libselinuxver	2.2.1-1
-%global	sepolgenver	1.2.1
+%global libsepolver	2.5-6
+%global	libsemanagever	2.5-4
+%global	libselinuxver	2.5-6
+%global	sepolgenver	1.2.3
 
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
-Version: 2.2.5
-Release: 20%{?dist}
+Version: 2.5
+Release: 8%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
-# Based on git repository with tag 20101221
-Source:	git://oss.tresys.com/git/selinux/policycoreutils-%{version}.tgz
-Source1:git://oss.tresys.com/git/selinux/sepolgen-%{sepolgenver}.tgz
+# https://github.com/SELinuxProject/selinux/wiki/Releases
+Source: https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases/20160223/policycoreutils-2.5.tar.gz
+Source1:https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases/20160223/sepolgen-1.2.3.tar.gz
 URL:	 http://www.selinuxproject.org
 Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
 Source4: sepolicy-icons.tgz
-Patch:	 policycoreutils-rhat.patch
-Patch1:	 policycoreutils-po.patch
-Patch2:	 policycoreutils-matchbox.patch
-Patch3:  policycoreutils-semanage-range.patch
-Patch4:  policycoreutils-run_init.patch
-Patch5:  0001-Make-selinux-policy-build-working-also-on-another-arch.patch
-Patch6:  0002-semanage-man-page-1084390.patch
-Patch7:  0003-sandbox-x-1112811.patch
-Patch8:  0004-sepolicy-interface-1075023.patch
-Patch9:  0005-fixfiles-exclude-dirs-1082676.patch
-Patch10: 0006-restorecon-1082956.patch
-Patch11: 0007-semanage-man-subpages-s-STORE-to-S-STORE.patch
-Patch12: 0008-fix-semanage-help-message-to-S-STORE.patch
-Patch13: 0009-Fix-sepolicy.search-to-get-good-results-everytime.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1186640
-Patch14: 0010-Cover-file_context.XXX.homedir.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1206769
-Patch15: 0011-semanage-Use-OrderedDict-for-list-of-fcontexts.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1186648
-Patch16: 0012-Fix-handling-of-Forking-daemon-to-allow-systemd-to-h.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1208797
-Patch17: 0013-Fix-typo-in-semanage-args-for-minimum-policy-store.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1188360
-Patch18: 0014-Allow-to-define-sock-file-in-etc-directory.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1268813
-Patch19: 0015-seunshare-Try-to-use-setcurrent-before-setexec.patch
+# HEAD 95ce251a24e80e884c69771a497589323be2223c
+Patch0:	 policycoreutils-rhel.patch
+Patch1:  sepolgen-rhel.patch
+Patch10: policycoreutils-preserve-timestamps-for-.py-files.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3
@@ -51,8 +29,9 @@ Provides: /sbin/restorecon
 
 BuildRequires:	pam-devel libcgroup-devel libsepol-static >= %{libsepolver} libsemanage-static >= %{libsemanagever} libselinux-devel >= %{libselinuxver}  libcap-devel audit-libs-devel >=  %{libauditver} gettext
 BuildRequires: desktop-file-utils dbus-devel dbus-glib-devel
-BuildRequires: python-devel setools-devel >= 3.3.7-14
-Requires:	/bin/mount /bin/egrep /bin/awk /usr/bin/diff rpm /bin/sed
+BuildRequires: python python-devel setools-devel >= 3.3.8-1
+BuildRequires: diffstat
+Requires: util-linux grep gawk diffutils rpm sed
 Requires: libsepol >= %{libsepolver} coreutils libselinux-utils >=  %{libselinuxver}
 
 %description
@@ -72,52 +51,54 @@ load_policy to load policies, setfiles to label filesystems, newrole
 to switch roles.
 
 %prep
-%setup -q -a 1
-%patch -p2 -b .rhat
-#%patch1 -p2 -b .sepolgen -d sepolgen-%{sepolgenver}
-%patch1 -p1 -b .po_rhel7
-%patch2 -p1 -b .matchbox
-%patch3 -p1 -b .semanage-range
-%patch4 -p2 -b .run_init
-%patch5 -p2 -b .build-working
-%patch6 -p2 -b .1084390
-%patch7 -p2 -b .1112811
-%patch8 -p2 -b .1075023
-%patch9 -p2 -b .1082676
-%patch10 -p2 -b .1082956
-%patch11 -p2 -b .1085246
-%patch12 -p2 -b .1085246
-%patch13 -p2 -b .1092356
-%patch14 -p1 -b .1186640
-%patch15 -p1 -b .1206769
-%patch16 -p1 -b .1186648
-%patch17 -p1 -b .1208797
-%patch18 -p1 -b .1188360
-%patch19 -p2 -b .1268813
+# Update timestamps on the files touched by a patch, to avoid non-equal
+# .pyc/.pyo files across the multilib peers within a build, where "Level"
+# is the patch prefix option (e.g. -p1)
+UpdateTimestamps() {
+  Level=$1
+  PatchFile=$2
+  # Locate the affected files:
+  for f in $(diffstat $Level -l $PatchFile); do
+    # Set the files to have the same timestamp as that of the patch:
+    touch -r $PatchFile $f
+  done
+}
 
-cp %{SOURCE3} gui/
-tar xvf %{SOURCE4}
+# create selinux/ directory and extract %{SOURCE0} there
+%setup -q -c -n selinux
+%patch0 -p0 -b .policycoreutils-rhel
+UpdateTimestamps -p0 %{PATCH0}
+cd policycoreutils-2.5/
+%patch10 -p2 -b .preserve-timestamps
+cd ..
+
+cp %{SOURCE3} policycoreutils-2.5/gui/
+tar -xvf %{SOURCE4} -C policycoreutils-2.5/
+# extract {%SOURCE1} in selinux/ directory
+%setup -T -D -a 1 -n selinux
+%patch1 -p0 -b .sepolgen-rhel
+UpdateTimestamps -p0 %{PATCH1}
+
 
 %build
-make LSPP_PRIV=y SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro -Wl,-z,now" SEMODULE_PATH="/usr/sbin" all
-make -C sepolgen-%{sepolgenver} SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro" all
+make -C policycoreutils-2.5 LSPP_PRIV=y SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro -Wl,-z,now" SEMODULE_PATH="/usr/sbin" all
+make -C sepolgen-1.2.3 SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro" all
 
 %install
-mkdir -p %{buildroot}/var/lib/selinux
 mkdir -p %{buildroot}%{_bindir}
 mkdir -p %{buildroot}%{_sbindir}
 mkdir -p %{buildroot}%{_mandir}/man1
 mkdir -p %{buildroot}%{_mandir}/man5
 mkdir -p %{buildroot}%{_mandir}/man8
-%{__mkdir} -p %{buildroot}/%{_usr}/share/doc/%{name}-%{version}/
-cp COPYING %{buildroot}/%{_usr}/share/doc/%{name}-%{version}/
+%{__mkdir} -p %{buildroot}/%{_usr}/share/doc/%{name}/
+mkdir -p %{buildroot}/var/lib/selinux
 
-make LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" install
+make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" install
 
 # Systemd
 rm -rf %{buildroot}/%{_sysconfdir}/rc.d/init.d/restorecond
 
-make -C sepolgen-%{sepolgenver} DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" install
+make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" install
 
 tar -jxf %{SOURCE2} -C %{buildroot}/
 rm -f %{buildroot}/usr/share/man/ru/man8/genhomedircon.8.gz
@@ -157,6 +138,7 @@ Requires:audit-libs-python >=  %{libauditver}
 Obsoletes: policycoreutils < 2.0.61-2
 Requires: python-IPy
 Requires: checkpolicy
+Requires: setools-libs >= 3.3.8-1
 
 %description python
 The policycoreutils-python package contains the management tools use to manage
@@ -206,7 +188,7 @@ an SELinux environment.
 Summary: SELinux policy core policy devel utilities
 Group:	 System Environment/Base
 Requires: policycoreutils-python = %{version}-%{release}
-Requires: /usr/bin/make yum
+Requires: make yum
 Requires: selinux-policy-devel
 
 %description devel
@@ -336,6 +318,7 @@ fi
 %{_sbindir}/semodule
 %{_sbindir}/sestatus
 %{_bindir}/secon
+%{_libexecdir}/selinux/hll
 %config(noreplace) %{_sysconfdir}/sestatus.conf
 # selinux-policy Requires: policycoreutils, so we own this set of directories and our files within them
 %{_mandir}/man5/selinux_config.5.gz
@@ -357,7 +340,9 @@ fi
 %{_mandir}/man1/secon.1*
 %{_mandir}/ru/man1/secon.1*
 %{_mandir}/man8/genhomedircon.8*
-%doc %{_usr}/share/doc/%{name}-%{version}
+%{!?_licensedir:%global license %%doc}
+%license policycoreutils-2.5/COPYING
+%doc %{_usr}/share/doc/%{name}
 
 %package restorecond
 Summary: SELinux restorecond utilities
@@ -379,6 +364,8 @@ The policycoreutils-restorecond package contains the restorecond service.
 %{_datadir}/dbus-1/services/org.selinux.Restorecond.service
 %{_mandir}/man8/restorecond.8*
 %{_mandir}/ru/man8/restorecond.8*
+%{!?_licensedir:%global license %%doc}
+%license policycoreutils-2.5/COPYING
 
 %post restorecond
 %systemd_post restorecond.service
@@ -390,6 +377,55 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Fri Aug 26 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-8
+- audit2allow: tests should use local copy not system
+- audit2allow: remove audit2why so that it gets symlinked
+- semanage: fix man page and help message for import option
+- semanage: fix error message for fcontext -m
+- semanage: Fix semanage fcontext -D
+- semanage: Correct fcontext auditing
+- semanage: Default serange to "s0" for port modify
+- semanage: Use socket.getprotobyname for protocol
+- semanage: fix modify action in node and interface
+
+* Wed Aug 10 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-7
+- fixfiles: Pass -n to restorecon for fixfiles check
+- sepolicy: Check get_rpm_nvr_list() return value
+- Don't use subprocess.getstatusoutput() in Python 2 code
+- semanage: Add auditing of changes in records
+- Remove unused 'q' from semodule getopt string
+
+* Wed Aug 03 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-6.2
+- open_init_pty: Do not error on EINTR
+- Fix [-s STORE] typos in semanage
+- Don't use subprocess.getstatusoutput() in Python 2 code
+
+* Thu Jul 14 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-5.1
+- Update translations
+
+* Thu Jul 07 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-4
+- Use patches from RHEL-7.2 to avoid some regressions
+
+* Mon Jun 27 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-3
+- Update sandbox types in sandbox manual
+- Fix typos in semanage manpages
+- Fix the documentation of -l,--list for semodule
+- Minor fix in a French translation
+- Fix the extract example in semodule.8
+- Update sandbox.8 man page
+- Remove typos from chcat --help
+- Fix multiple spelling errors
+- hll/pp: Warn if module name different than output filename
+
+* Mon Apr 11 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-2
+- sepolgen: Add support for TYPEBOUNDS statement in INTERFACE policy
+  files (#1319338)
+- Add documentation for MCS separated domains
+- Move svirt man page out of libvirt into its own
+
+* Tue Feb 23 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-1
+- Update to upstream release 2016-02-23
+
 * Tue Oct 06 2015 Petr Lautrbach <plautrba@redhat.com> 2.2.5-20
 - seunshare: Try to use setcurrent before setexec
 Resolves: rhbz#1268813
