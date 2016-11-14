@@ -7,7 +7,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.5
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -17,7 +17,7 @@ URL:	 http://www.selinuxproject.org
 Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
 Source4: sepolicy-icons.tgz
-# HEAD 95ce251a24e80e884c69771a497589323be2223c
+# HEAD b9a93db5cba0d9ea238069df45870819c187a063
 Patch0:	 policycoreutils-rhel.patch
 Patch1:  sepolgen-rhel.patch
 Patch10: policycoreutils-preserve-timestamps-for-.py-files.patch
@@ -377,6 +377,10 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Wed Oct 05 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-9
+- sandbox: create a new session for sandboxed processes - CVE-2016-7545
+- sandbox: do not try to setup directories without -X or -M
+
 * Fri Aug 26 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-8
 - audit2allow: tests should use local copy not system
 - audit2allow: remove audit2why so that it gets symlinked
