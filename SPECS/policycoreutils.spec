@@ -1,13 +1,13 @@
 %global	libauditver	2.1.3-4
 %global libsepolver	2.5-6
-%global	libsemanagever	2.5-4
+%global	libsemanagever	2.5-5
 %global	libselinuxver	2.5-6
 %global	sepolgenver	1.2.3
 
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.5
-Release: 9%{?dist}
+Release: 11%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -17,7 +17,7 @@ URL:	 http://www.selinuxproject.org
 Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
 Source4: sepolicy-icons.tgz
-# HEAD b9a93db5cba0d9ea238069df45870819c187a063
+# HEAD 6fc38208400af10a79a523930971afb3a8d6064bo
 Patch0:	 policycoreutils-rhel.patch
 Patch1:  sepolgen-rhel.patch
 Patch10: policycoreutils-preserve-timestamps-for-.py-files.patch
@@ -93,12 +93,12 @@ mkdir -p %{buildroot}%{_mandir}/man8
 %{__mkdir} -p %{buildroot}/%{_usr}/share/doc/%{name}/
 mkdir -p %{buildroot}/var/lib/selinux
 
-make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" install
+make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" CFLAGS="%{optflags} -fPIE" install
 
 # Systemd
 rm -rf %{buildroot}/%{_sysconfdir}/rc.d/init.d/restorecond
 
-make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" install
+make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" CFLAGS="%{optflags} -fPIE" install
 
 tar -jxf %{SOURCE2} -C %{buildroot}/
 rm -f %{buildroot}/usr/share/man/ru/man8/genhomedircon.8.gz
@@ -377,6 +377,12 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Thu Dec 01 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-11
+- seobject: Handle python error returns correctly (#1398427)
+
+* Fri Nov 18 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-10.2
+- Re-add module versions to 'semodule -l' output (#1392573)
+
 * Wed Oct 05 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-9
 - sandbox: create a new session for sandboxed processes - CVE-2016-7545
 - sandbox: do not try to setup directories without -X or -M
