@@ -84,7 +84,7 @@ index a5d8698..7606561 100644
              cls[obj_class, avc_type] = access
  
 diff --git sepolgen-1.2.3/src/sepolgen/audit.py sepolgen-1.2.3/src/sepolgen/audit.py
-index 724d3ea..dad0724 100644
+index 724d3ea..ef1f6cc 100644
 --- sepolgen-1.2.3/src/sepolgen/audit.py
 +++ sepolgen-1.2.3/src/sepolgen/audit.py
 @@ -176,6 +176,7 @@ class AVCMessage(AuditMessage):
@@ -117,7 +117,18 @@ index 724d3ea..dad0724 100644
      # Low-level parsing function - tries to determine if this audit
      # message is an SELinux related message and then parses it into
      # the appropriate AuditMessage subclass. This function deliberately
-@@ -499,6 +506,61 @@ class AuditParser:
+@@ -376,7 +383,9 @@ class AuditParser:
+     #   AuditMessage (or subclass) - object representing a parsed
+     #      and valid audit message.
+     def __parse_line(self, line):
+-        rec = line.split()
++        # strip("\x1c\x1d\x1e\x85") is only needed for python2
++        # since str.split() in python3 already does this
++        rec = [x.strip("\x1c\x1d\x1e\x85") for x in line.split()]
+         for i in rec:
+             found = False
+             if i == "avc:" or i == "message=avc:" or i == "msg='avc:":
+@@ -499,6 +508,61 @@ class AuditParser:
          
          return role_types
  
@@ -179,7 +190,7 @@ index 724d3ea..dad0724 100644
      def to_access(self, avc_filter=None, only_denials=True):
          """Convert the audit logs access into a an access vector set.
  
-@@ -517,16 +579,23 @@ class AuditParser:
+@@ -517,16 +581,23 @@ class AuditParser:
             audit logs parsed by this object.
          """
          av_set = access.AccessVectorSet()
@@ -376,3 +387,19 @@ index 924a9be..e17eef2 100644
  
  test:
  	$(PYTHON) run-tests.py
+diff --git sepolgen-1.2.3/tests/module_compile_test.te sepolgen-1.2.3/tests/module_compile_test.te
+index 446c8dc..b365448 100644
+--- sepolgen-1.2.3/tests/module_compile_test.te
++++ sepolgen-1.2.3/tests/module_compile_test.te
+@@ -1,8 +1,8 @@
+-module foo 1.0;
++module module_compile_test 1.0;
+ 
+ require {
+ 	type foo, bar;
+ 	class file { read write };
+ }
+ 
+-allow foo bar : file { read write };
+\ No newline at end of file
++allow foo bar : file { read write };

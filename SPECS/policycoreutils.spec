@@ -7,7 +7,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.5
-Release: 11%{?dist}
+Release: 17.1%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -17,7 +17,8 @@ URL:	 http://www.selinuxproject.org
 Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
 Source4: sepolicy-icons.tgz
-# HEAD 6fc38208400af10a79a523930971afb3a8d6064bo
+Source5: policycoreutils-po.tgz
+# HEAD e73b2759c68f261e3204c3523593b6ec25209b62
 Patch0:	 policycoreutils-rhel.patch
 Patch1:  sepolgen-rhel.patch
 Patch10: policycoreutils-preserve-timestamps-for-.py-files.patch
@@ -66,6 +67,9 @@ UpdateTimestamps() {
 
 # create selinux/ directory and extract %{SOURCE0} there
 %setup -q -c -n selinux
+# extract translations
+%setup -T -D -a 5 -n selinux
+
 %patch0 -p0 -b .policycoreutils-rhel
 UpdateTimestamps -p0 %{PATCH0}
 cd policycoreutils-2.5/
@@ -93,12 +97,12 @@ mkdir -p %{buildroot}%{_mandir}/man8
 %{__mkdir} -p %{buildroot}/%{_usr}/share/doc/%{name}/
 mkdir -p %{buildroot}/var/lib/selinux
 
-make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" CFLAGS="%{optflags} -fPIE" install
+make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" install
 
 # Systemd
 rm -rf %{buildroot}/%{_sysconfdir}/rc.d/init.d/restorecond
 
-make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" CFLAGS="%{optflags} -fPIE" install
+make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" install
 
 tar -jxf %{SOURCE2} -C %{buildroot}/
 rm -f %{buildroot}/usr/share/man/ru/man8/genhomedircon.8.gz
@@ -156,9 +160,9 @@ an SELinux environment.
 %{_mandir}/man8/semodule_package.8*
 %{_mandir}/ru/man8/semodule_package.8*
 %{_mandir}/man1/audit2why.1*
-%dir %{python_sitelib}/seobject
-%{python_sitelib}/seobject/__init__.py*
-%{python_sitelib}/seobject*.egg-info
+%dir %{python_sitearch}/seobject
+%{python_sitearch}/seobject/__init__.py*
+%{python_sitearch}/seobject*.egg-info
 %{python_sitearch}/sepolgen
 %dir %{python_sitearch}/sepolicy
 %{python_sitearch}/sepolicy/*so
@@ -377,10 +381,34 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Fri May 26 2017 Petr Lautrbach <plautrba@redhat.com> - 2.5-17.1
+- Update translations
+
+* Thu Mar 30 2017 Petr Lautrbach <plautrba@redhat.com> - 2.5-16
+- Strip non-printable characters when parsing audit messages (#1406328)
+- Install seobject python module into arch specific path (#1061049)
+- restorecond: Decrease loglevel of termination message (#1422121)
+- semodule_package: do not fail with an empty fc file (#1390535)
+
+* Tue Mar 28 2017 Petr Lautrbach <plautrba@redhat.com> - 2.5-15
+- sepolicy: Do not fail when file_contexts.{homedirs,local} are not present (#1395778)
+- fixfiles - use quotes around "$FILEPATH" (#1241946)
+
+* Thu Mar 23 2017 Petr Lautrbach <plautrba@redhat.com> - 2.5-14
+- Fix export of fcontext socket entries (#1435100)
+- Fix checks whether a module name is passed to semanage-module (#1420527)
+
+* Fri Mar 03 2017 Petr Lautrbach <plautrba@redhat.com> - 2.5-13
+- hll/pp: Fix pp crash when processing base module (#1350806)
+- sepolicy: fix obtaining domain name in HTMLManPages (#1174744)
+
+* Mon Jan 23 2017 Vit Mojzis <vmojzis@redhat.com> - 2.5-12
+- semanage: don't skip reserved_port_t (#1225810)
+
 * Thu Dec 01 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-11
 - seobject: Handle python error returns correctly (#1398427)
 
-* Fri Nov 18 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-10.2
+* Wed Nov 16 2016 Petr Lautrbach <plautrba@redhat.com> - 2.5-10
 - Re-add module versions to 'semodule -l' output (#1392573)
 
 * Wed Oct 05 2016 Petr Lautrbach <plautrba@redhat.com> 2.5-9
