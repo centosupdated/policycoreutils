@@ -1,0 +1,14 @@
+SOURCES/gui-po.tgz
+SOURCES/policycoreutils-2.8.tar.gz
+SOURCES/policycoreutils-po.tgz
+SOURCES/policycoreutils_man_ru2.tar.bz2
+SOURCES/python-po.tgz
+SOURCES/restorecond-2.8.tar.gz
+SOURCES/sandbox-po.tgz
+SOURCES/selinux-dbus-2.8.tar.gz
+SOURCES/selinux-gui-2.8.tar.gz
+SOURCES/selinux-python-2.8.tar.gz
+SOURCES/selinux-sandbox-2.8.tar.gz
+SOURCES/semodule-utils-2.8.tar.gz
+SOURCES/sepolicy-icons.tgz
+SOURCES/system-config-selinux.png
