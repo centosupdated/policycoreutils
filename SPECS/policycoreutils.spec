@@ -5,10 +5,12 @@
 %global	sepolgenver	1.2.3
 %global setoolsver	3.3.8-4
 
+%global _hardened_build 1
+
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.5
-Release: 29%{?dist}.1
+Release: 33%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -19,7 +21,7 @@ Source2: policycoreutils_man_ru2.tar.bz2
 Source3: system-config-selinux.png
 Source4: sepolicy-icons.tgz
 Source5: policycoreutils-po.tgz
-# HEAD 3e2e1c0f8194137b2e511b6ab5ccc096894e76e5
+# HEAD ba371a0d4f3a0a70ba78fcad5c8de40a283762ae
 Patch0:	 policycoreutils-rhel.patch
 Patch1:  sepolgen-rhel.patch
 Patch10: policycoreutils-preserve-timestamps-for-.py-files.patch
@@ -32,6 +34,7 @@ Provides: /sbin/restorecon
 BuildRequires:	pam-devel libcgroup-devel libsepol-static >= %{libsepolver} libsemanage-static >= %{libsemanagever} libselinux-devel >= %{libselinuxver}  libcap-devel audit-libs-devel >=  %{libauditver} gettext
 BuildRequires: desktop-file-utils dbus-devel dbus-glib-devel
 BuildRequires: python python-devel setools-devel >= %{setoolsver}
+BuildRequires: redhat-rpm-config
 BuildRequires: diffstat
 Requires: util-linux
 Requires: grep
@@ -94,8 +97,8 @@ UpdateTimestamps -p0 %{PATCH1}
 
 
 %build
-make -C policycoreutils-2.5 LSPP_PRIV=y SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro -Wl,-z,now" SEMODULE_PATH="/usr/sbin" all
-make -C sepolgen-1.2.3 SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" CFLAGS="%{optflags} -fPIE" LDFLAGS="-pie -Wl,-z,relro" all
+make -C policycoreutils-2.5 LSPP_PRIV=y SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}" SEMODULE_PATH="/usr/sbin" all
+make -C sepolgen-1.2.3 SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}" all
 
 %install
 mkdir -p %{buildroot}%{_bindir}
@@ -106,12 +109,12 @@ mkdir -p %{buildroot}%{_mandir}/man8
 %{__mkdir} -p %{buildroot}/%{_usr}/share/doc/%{name}/
 mkdir -p %{buildroot}/var/lib/selinux
 
-make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" SEMODULE_PATH="/usr/sbin" install
+make -C policycoreutils-2.5 LSPP_PRIV=y  DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}" SEMODULE_PATH="/usr/sbin" install
 
 # Systemd
 rm -rf %{buildroot}/%{_sysconfdir}/rc.d/init.d/restorecond
 
-make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" install
+make -C sepolgen-1.2.3 DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LIBDIR="%{buildroot}%{_libdir}" CFLAGS="%{optflags}" LDFLAGS="%{__global_ldflags}" install
 
 tar -jxf %{SOURCE2} -C %{buildroot}/
 rm -f %{buildroot}/usr/share/man/ru/man8/genhomedircon.8.gz
@@ -390,8 +393,28 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
-* Wed Jan 16 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-29.1
-- scripts/fixfiles: Do not fail on file_contexts.local (#1665813)
+* Tue Jun 18 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-33
+- Use flags definitions from redhat-rpm-config
+- Use CFLAGS and LDFLAGS in "make install"
+
+* Wed Jun 12 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-32
+- Update translations (#1689943)
+
+* Mon Mar 04 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-31
+- semanage: Start exporting "ibendport" and "ibpkey" entries (#1657196)
+- semanage: Do not show "None" levels when using a non-MLS policy (#1400482)
+- semanage: Include MCS/MLS range when exporting local customizations (#1400482)
+
+* Mon Feb 25 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-30
+- semanage/seobject: Fix listing boolean values (#1391605)
+- sepolicy: Make policy files sorting more robust
+- semanage: Fix setting alternative policy store (#1558033)
+- semanage: Load a store policy and set the store SELinux policy root
+- sepolicy: Add sepolicy.load_store_policy(store)
+- semanage: import sepolicy only when it's needed
+- semanage: move valid_types initialisations to class constructors
+- semanage/seobject: Fix indentation issues
+- scripts/fixfiles: Do not fail on file_contexts.local (#1647714)
 
 * Tue Sep 18 2018 Vit Mojzis <vmojzis@redhat.com> - 2.5-29
 - gui: Make all polgen button labels translatable (#1569451)
