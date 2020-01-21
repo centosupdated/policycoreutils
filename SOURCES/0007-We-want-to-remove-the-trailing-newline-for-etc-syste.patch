@@ -1,7 +1,7 @@
 From bfcb599d9424ef6ffcd250931c89675b451edd00 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Fri, 20 Feb 2015 16:42:01 +0100
-Subject: [PATCH 07/20] We want to remove the trailing newline for
+Subject: [PATCH] We want to remove the trailing newline for
  /etc/system_release.
 
 ---

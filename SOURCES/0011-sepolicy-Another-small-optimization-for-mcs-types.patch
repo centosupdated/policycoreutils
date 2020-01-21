@@ -1,7 +1,7 @@
 From e54db76a3bff8e911ddd7c7ce834c024d634d9e1 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 28 Feb 2017 21:29:46 +0100
-Subject: [PATCH 11/20] sepolicy: Another small optimization for mcs types
+Subject: [PATCH] sepolicy: Another small optimization for mcs types
 
 ---
  python/sepolicy/sepolicy/manpage.py | 16 +++++++++++-----

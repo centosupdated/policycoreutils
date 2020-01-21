@@ -1,7 +1,7 @@
 From b2512e2a92a33360639a3459039cdf2e685655a8 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 3 Dec 2018 14:40:09 +0100
-Subject: [PATCH 20/20] python: Use ipaddress instead of IPy
+Subject: [PATCH] python: Use ipaddress instead of IPy
 
 ipaddress module was added in python 3.3 and this allows us to drop python3-IPy
 ---

@@ -1,7 +1,7 @@
 From 57cd23e11e1a700802a5955e84a0a7e04c30ec73 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 6 Aug 2018 13:37:07 +0200
-Subject: [PATCH 13/20] Use correct gettext domains in python/ gui/ sandbox/
+Subject: [PATCH] Use correct gettext domains in python/ gui/ sandbox/
 
 https://github.com/fedora-selinux/selinux/issues/43
 ---

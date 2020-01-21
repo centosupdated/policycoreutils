@@ -1,8 +1,8 @@
 From 9847a26b7f8358432ee4c7019efb3cbad0c162b0 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Mon, 12 May 2014 14:11:22 +0200
-Subject: [PATCH 05/20] If there is no executable we don't want to print a part
- of STANDARD FILE CONTEXT
+Subject: [PATCH] If there is no executable we don't want to print a part of
+ STANDARD FILE CONTEXT
 
 ---
  python/sepolicy/sepolicy/manpage.py | 3 ++-

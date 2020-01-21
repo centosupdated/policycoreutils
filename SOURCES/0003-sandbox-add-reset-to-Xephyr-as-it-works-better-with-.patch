@@ -1,8 +1,8 @@
 From 52e0583f6adfe70825b009b626e19c290b49763a Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Thu, 20 Aug 2015 12:58:41 +0200
-Subject: [PATCH 03/20] sandbox: add -reset to Xephyr as it works better with
- it in recent Fedoras
+Subject: [PATCH] sandbox: add -reset to Xephyr as it works better with it in
+ recent Fedoras
 
 ---
  sandbox/sandboxX.sh | 2 +-

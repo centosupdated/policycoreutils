@@ -1,7 +1,7 @@
 From c778509dd0ed3b184d720032f31971f975e42973 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 5 Mar 2019 17:38:55 +0100
-Subject: [PATCH 01/20] gui: Install polgengui.py to /usr/bin/selinux-polgengui
+Subject: [PATCH] gui: Install polgengui.py to /usr/bin/selinux-polgengui
 
 polgengui.py is a standalone gui tool which should be in /usr/bin with other
 tools.

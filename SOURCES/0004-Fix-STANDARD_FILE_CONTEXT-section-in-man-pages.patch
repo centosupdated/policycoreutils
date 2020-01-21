@@ -1,7 +1,7 @@
 From 7504614fdd7dcf11b3a7568ca9b4b921973531dd Mon Sep 17 00:00:00 2001
 From: Dan Walsh <dwalsh@redhat.com>
 Date: Mon, 21 Apr 2014 13:54:40 -0400
-Subject: [PATCH 04/20] Fix STANDARD_FILE_CONTEXT section in man pages
+Subject: [PATCH] Fix STANDARD_FILE_CONTEXT section in man pages
 
 Signed-off-by: Miroslav Grepl <mgrepl@redhat.com>
 ---

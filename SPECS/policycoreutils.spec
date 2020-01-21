@@ -1,6 +1,6 @@
 %global libauditver     3.0
 %global libsepolver     2.9-1
-%global libsemanagever  2.9-1
+%global libsemanagever  2.9-2
 %global libselinuxver   2.9-1
 %global sepolgenver     2.9
 
@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 1%{?dist}
+Release: 8%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -34,8 +34,9 @@ Source20: policycoreutils-po.tgz
 Source21: python-po.tgz
 Source22: gui-po.tgz
 Source23: sandbox-po.tgz
-
-# for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; i=$((i+1));done
+# https://gitlab.cee.redhat.com/SELinux/selinux
+# $ git format-patch -N 20190315 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
+# $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
 Patch0001: 0001-gui-Install-polgengui.py-to-usr-bin-selinux-polgengu.patch
 Patch0002: 0002-gui-Install-.desktop-files-to-usr-share-applications.patch
 Patch0003: 0003-sandbox-add-reset-to-Xephyr-as-it-works-better-with-.patch
@@ -58,7 +59,17 @@ Patch0018: 0018-semodule-utils-Fix-RESOURCE_LEAK-coverity-scan-defec.patch
 Patch0019: 0019-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
 Patch0020: 0020-python-Use-ipaddress-instead-of-IPy.patch
 Patch0021: 0021-python-semanage-Do-not-traceback-when-the-default-po.patch
-
+Patch0022: 0022-policycoreutils-fixfiles-Fix-B-F-onboot.patch
+Patch0023: 0023-policycoreutils-fixfiles-Force-full-relabel-when-SEL.patch
+Patch0024: 0024-policycoreutils-fixfiles-Fix-unbound-variable-proble.patch
+Patch0025: 0025-gui-Fix-remove-module-in-system-config-selinux.patch
+Patch0026: 0026-python-semanage-Do-not-use-default-s0-range-in-seman.patch
+Patch0027: 0027-policycoreutils-fixfiles-Fix-verify-option.patch
+Patch0028: 0028-python-semanage-Improve-handling-of-permissive-state.patch
+Patch0029: 0029-python-semanage-fix-moduleRecords.customized.patch
+Patch0030: 0030-python-semanage-Add-support-for-DCCP-and-SCTP-protoc.patch
+Patch0031: 0031-dbus-Fix-FileNotFoundError-in-org.selinux.relabel_on.patch
+Patch0032: 0032-restorecond-Fix-redundant-console-log-output-error.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -496,6 +507,32 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Thu Nov 21 2019 Vit Mojzis <vmojzis@redhat.com> - 2.9-8
+- restorecond: Fix redundant console log output error (#1626468)
+
+* Tue Nov 19 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-7
+- dbus: Fix FileNotFoundError in org.selinux.relabel_on_boot (#1754873)
+
+* Tue Nov 12 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-6
+- Configure autorelabel service to output to journal and to console if set (#1766578)
+
+* Wed Nov 06 2019 Vit Mojzis <vmojzis@redhat.com> - 2.9-5
+- fixfiles: Fix "verify" option (#1647532)
+- semanage: Improve handling of "permissive" statements (#1417455)
+- semanage: fix moduleRecords.customized()
+- semanage: Add support for DCCP and SCTP protocols (#1563742)
+
+* Wed Sep  4 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-4
+- semanage: Do not use default s0 range in "semanage login -a" (#1554360)
+- gui: Fix remove module in system-config-selinux (#1748763)
+
+* Thu Aug 22 2019 Vit Mojzis <vmojzis@redhat.com> - 2.9-3
+- fixfiles: Fix unbound variable problem (#1743213)
+
+* Tue Jul  2 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-2
+- Update transition
+- fixfiles: Fix [-B] [-F] onboot
+
 * Mon Mar 18 2019 Petr Lautrbach <plautrba@redhat.com> - 2.9-1
 - SELinux userspace 2.9 release
 

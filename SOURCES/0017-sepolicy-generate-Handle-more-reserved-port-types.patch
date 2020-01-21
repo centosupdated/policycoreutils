@@ -1,7 +1,7 @@
 From 3073efc112929b535f3a832c6f99e0dbe3af29ca Mon Sep 17 00:00:00 2001
 From: Masatake YAMATO <yamato@redhat.com>
 Date: Thu, 14 Dec 2017 15:57:58 +0900
-Subject: [PATCH 17/20] sepolicy-generate: Handle more reserved port types
+Subject: [PATCH] sepolicy-generate: Handle more reserved port types
 
 Currently only reserved_port_t, port_t and hi_reserved_port_t are
 handled as special when making a ports-dictionary.  However, as fas as

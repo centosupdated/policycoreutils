@@ -1,7 +1,7 @@
 From 4ea504acce6389c3e28134c4b8e6bf9072c295ce Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Fri, 20 Feb 2015 16:42:53 +0100
-Subject: [PATCH 08/20] Fix title in manpage.py to not contain 'online'.
+Subject: [PATCH] Fix title in manpage.py to not contain 'online'.
 
 ---
  python/sepolicy/sepolicy/manpage.py | 2 +-

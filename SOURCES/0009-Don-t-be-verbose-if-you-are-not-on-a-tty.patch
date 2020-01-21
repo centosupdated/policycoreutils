@@ -1,7 +1,7 @@
 From 8af697659bd662517571577bf47946a2113f34a1 Mon Sep 17 00:00:00 2001
 From: Dan Walsh <dwalsh@redhat.com>
 Date: Fri, 14 Feb 2014 12:32:12 -0500
-Subject: [PATCH 09/20] Don't be verbose if you are not on a tty
+Subject: [PATCH] Don't be verbose if you are not on a tty
 
 ---
  policycoreutils/scripts/fixfiles | 1 +
