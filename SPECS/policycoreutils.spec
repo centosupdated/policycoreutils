@@ -10,7 +10,7 @@
 Summary: SELinux policy core utilities
 Name:	 policycoreutils
 Version: 2.5
-Release: 33%{?dist}
+Release: 34%{?dist}
 License: GPLv2
 Group:	 System Environment/Base
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -393,6 +393,9 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Mon Sep 09 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-34
+- Update translations (#1734011)
+
 * Tue Jun 18 2019 Vit Mojzis <vmojzis@redhat.com> - 2.5-33
 - Use flags definitions from redhat-rpm-config
 - Use CFLAGS and LDFLAGS in "make install"
