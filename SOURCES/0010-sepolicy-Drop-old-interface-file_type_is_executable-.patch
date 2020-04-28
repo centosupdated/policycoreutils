@@ -1,8 +1,8 @@
 From ef0f54ffc6d691d10e66a0793204edd159cd45d0 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 27 Feb 2017 17:12:39 +0100
-Subject: [PATCH 10/20] sepolicy: Drop old interface file_type_is_executable(f)
- and file_type_is_entrypoint(f)
+Subject: [PATCH] sepolicy: Drop old interface file_type_is_executable(f) and
+ file_type_is_entrypoint(f)
 
 - use direct queries
 - load exec_types and entry_types only once

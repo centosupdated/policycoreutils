@@ -1,7 +1,7 @@
 From f8602180d042e95947fe0bbd35d261771b347705 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Thu, 8 Nov 2018 09:20:58 +0100
-Subject: [PATCH 18/20] semodule-utils: Fix RESOURCE_LEAK coverity scan defects
+Subject: [PATCH] semodule-utils: Fix RESOURCE_LEAK coverity scan defects
 
 ---
  semodule-utils/semodule_package/semodule_package.c | 1 +

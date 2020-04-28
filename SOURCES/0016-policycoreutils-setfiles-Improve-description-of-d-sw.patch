@@ -1,8 +1,7 @@
 From c8fbb8042852c18775c001999ce949e9b591e381 Mon Sep 17 00:00:00 2001
 From: Vit Mojzis <vmojzis@redhat.com>
 Date: Wed, 21 Mar 2018 08:51:31 +0100
-Subject: [PATCH 16/20] policycoreutils/setfiles: Improve description of -d
- switch
+Subject: [PATCH] policycoreutils/setfiles: Improve description of -d switch
 
 The "-q" switch is becoming obsolete (completely unused in fedora) and
 debug output ("-d" switch) makes sense in any scenario. Therefore both

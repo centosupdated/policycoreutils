@@ -1,7 +1,7 @@
 From 89895635ae012d1864a03700054ecc723973b5c0 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Wed, 18 Jul 2018 09:09:35 +0200
-Subject: [PATCH 19/20] sandbox: Use matchbox-window-manager instead of openbox
+Subject: [PATCH] sandbox: Use matchbox-window-manager instead of openbox
 
 ---
  sandbox/sandbox     |  4 ++--

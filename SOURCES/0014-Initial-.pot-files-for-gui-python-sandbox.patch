@@ -1,7 +1,7 @@
 From c8c59758d2fb7f6cbe368c9ff8f356ea7acebb4b Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 6 Aug 2018 14:23:19 +0200
-Subject: [PATCH 14/20] Initial .pot files for gui/ python/ sandbox/
+Subject: [PATCH] Initial .pot files for gui/ python/ sandbox/
 
 https://github.com/fedora-selinux/selinux/issues/43
 ---

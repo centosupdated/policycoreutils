@@ -1,8 +1,7 @@
 From 4015e9299bfda622e9d407cdbcc536000688aa8f Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 6 Aug 2018 13:23:00 +0200
-Subject: [PATCH 12/20] Move po/ translation files into the right
- sub-directories
+Subject: [PATCH] Move po/ translation files into the right sub-directories
 
 When policycoreutils was split into policycoreutils/ python/ gui/ and sandbox/
 sub-directories, po/ translation files stayed in policycoreutils/.

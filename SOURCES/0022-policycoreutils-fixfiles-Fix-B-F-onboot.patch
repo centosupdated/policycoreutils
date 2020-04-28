@@ -1,7 +1,7 @@
 From 99582e3bf63475b7af5793bb9230e88d847dc7c8 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 2 Jul 2019 17:11:32 +0200
-Subject: [PATCH 22/23] policycoreutils/fixfiles: Fix [-B] [-F] onboot
+Subject: [PATCH] policycoreutils/fixfiles: Fix [-B] [-F] onboot
 
 Commit 6e289bb7bf3d ("policycoreutils: fixfiles: remove bad modes of "relabel"
 command") added "$RESTORE_MODE" != DEFAULT test when onboot is used. It makes
@@ -104,5 +104,5 @@ index 53d28c7b..9dd44213 100755
  	N)
  		BOOTTIME=$OPTARG
 -- 
-2.22.0
+2.21.0
 

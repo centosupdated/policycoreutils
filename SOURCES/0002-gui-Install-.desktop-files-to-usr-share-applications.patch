@@ -1,8 +1,8 @@
 From 04b632e6de14ec0336e14988bf4c2bd581f7308e Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 5 Mar 2019 17:25:00 +0100
-Subject: [PATCH 02/20] gui: Install .desktop files to /usr/share/applications
- by default
+Subject: [PATCH] gui: Install .desktop files to /usr/share/applications by
+ default
 
 /usr/share/applications is a standard directory for .desktop files.
 Installation path can be changed using DESKTOPDIR variable in installation

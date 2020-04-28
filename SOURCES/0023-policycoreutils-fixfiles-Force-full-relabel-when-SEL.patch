@@ -1,8 +1,8 @@
 From 9bcf8ad7b9b6d8d761f7d097196b2b9bc114fa0a Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Tue, 2 Jul 2019 17:12:07 +0200
-Subject: [PATCH 23/23] policycoreutils/fixfiles: Force full relabel when
- SELinux is disabled
+Subject: [PATCH] policycoreutils/fixfiles: Force full relabel when SELinux is
+ disabled
 
 The previous check used getfilecon to check whether / slash contains a label,
 but getfilecon fails only when SELinux is disabled. Therefore it's better to
@@ -29,5 +29,5 @@ index 9dd44213..a9d27d13 100755
  	;;
      *)
 -- 
-2.22.0
+2.21.0
 
