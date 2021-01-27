@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -70,6 +70,8 @@ Patch0029: 0029-python-semanage-fix-moduleRecords.customized.patch
 Patch0030: 0030-python-semanage-Add-support-for-DCCP-and-SCTP-protoc.patch
 Patch0031: 0031-dbus-Fix-FileNotFoundError-in-org.selinux.relabel_on.patch
 Patch0032: 0032-restorecond-Fix-redundant-console-log-output-error.patch
+Patch0033: 0033-python-semanage-empty-stdout-before-exiting-on-Broke.patch
+Patch0034: 0034-python-semanage-Sort-imports-in-alphabetical-order.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -507,6 +509,10 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Sat Jan 16 2021 Vit Mojzis <vmojzis@redhat.com> - 2.9-10
+- python/semanage: Sort imports in alphabetical order
+- python/semanage: empty stdout before exiting on BrokenPipeError (#1822100)
+
 * Fri Jan 17 2020 Vit Mojzis <vmojzis@redhat.com> - 2.9-9
 - Update translations (#1754978)
 
