@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 16%{?dist}
+Release: 17%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -78,6 +78,9 @@ Patch0037: 0037-setfiles-drop-ABORT_ON_ERRORS-and-related-code.patch
 Patch0038: 0038-policycoreutils-setfiles-Drop-unused-nerr-variable.patch
 Patch0039: 0039-selinux-8-5-Describe-fcontext-regular-expressions.patch
 Patch0040: 0040-policycoreutils-setfiles-do-not-restrict-checks-agai.patch
+Patch0041: 0041-semodule-add-m-checksum-option.patch
+Patch0042: 0042-semodule-Fix-lang_ext-column-index.patch
+Patch0043: 0043-semodule-Don-t-forget-to-munmap-data.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -517,6 +520,9 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Tue Nov 30 2021 Petr Lautrbach <plautrba@redhat.com> - 2.9-17
+- semodule: add -m | --checksum option
+
 * Thu Sep 16 2021 Vit Mojzis <vmojzis@redhat.com> - 2.9-16
 - Update translations (#1962009)
 
