@@ -1,4 +1,4 @@
-From 257d7d95f541bd4b85c518562278cdc4f928f8af Mon Sep 17 00:00:00 2001
+From 0e40b5541773c6daf58bba7048fae6918d74de74 Mon Sep 17 00:00:00 2001
 From: Ondrej Mosnacek <omosnace@redhat.com>
 Date: Tue, 28 Jul 2020 14:37:13 +0200
 Subject: [PATCH] sepolicy: Fix flake8 warnings in Fedora-only code

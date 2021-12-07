@@ -1,4 +1,4 @@
-From 4492465658c7a81237cc753351b3c7bfe095e8f6 Mon Sep 17 00:00:00 2001
+From b954ff8379e03714f707daa85111f6bf2f265772 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Thu, 19 Feb 2015 17:45:15 +0100
 Subject: [PATCH] Simplication of sepolicy-manpage web functionality.
@@ -11,10 +11,10 @@ Subject: [PATCH] Simplication of sepolicy-manpage web functionality.
  2 files changed, 13 insertions(+), 77 deletions(-)
 
 diff --git a/python/sepolicy/sepolicy/__init__.py b/python/sepolicy/sepolicy/__init__.py
-index 7309875c7e27..37abc7b83a37 100644
+index e8654abbceb3..a2475d22547a 100644
 --- a/python/sepolicy/sepolicy/__init__.py
 +++ b/python/sepolicy/sepolicy/__init__.py
-@@ -1215,27 +1215,14 @@ def boolean_desc(boolean):
+@@ -1225,27 +1225,14 @@ def boolean_desc(boolean):
  
  
  def get_os_version():

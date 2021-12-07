@@ -1,4 +1,4 @@
-From ea70711fce9127c7dd3146bc8161086f97745d11 Mon Sep 17 00:00:00 2001
+From a8cacf2944ddd803909d2111bdf2d43ab90e1111 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Mon, 6 Aug 2018 13:37:07 +0200
 Subject: [PATCH] Use correct gettext domains in python/ gui/ sandbox/
@@ -198,7 +198,7 @@ index 18a2710531ca..0980aecb6311 100644
      import gettext
      kwargs = {}
 diff --git a/python/semanage/seobject.py b/python/semanage/seobject.py
-index 6a14f7b47dd5..b51a7e3e7ca3 100644
+index 21adbf6eb74f..69e60db80060 100644
 --- a/python/semanage/seobject.py
 +++ b/python/semanage/seobject.py
 @@ -29,7 +29,7 @@ import sys
@@ -208,8 +208,8 @@ index 6a14f7b47dd5..b51a7e3e7ca3 100644
 -PROGNAME = "policycoreutils"
 +PROGNAME = "selinux-python"
  import sepolicy
- import setools
- import ipaddress
+ from setools.policyrep import SELinuxPolicy
+ from setools.typequery import TypeQuery
 diff --git a/python/sepolgen/src/sepolgen/sepolgeni18n.py b/python/sepolgen/src/sepolgen/sepolgeni18n.py
 index 998c4356415c..56ebd807c69c 100644
 --- a/python/sepolgen/src/sepolgen/sepolgeni18n.py
@@ -237,12 +237,12 @@ index 7b2230651099..32956e58f52e 100755
      import gettext
      kwargs = {}
 diff --git a/python/sepolicy/sepolicy/__init__.py b/python/sepolicy/sepolicy/__init__.py
-index 481c5d86232f..df773a6b314e 100644
+index 8055a12f6020..aa8beda313c8 100644
 --- a/python/sepolicy/sepolicy/__init__.py
 +++ b/python/sepolicy/sepolicy/__init__.py
-@@ -13,7 +13,7 @@ import os
- import re
- import gzip
+@@ -23,7 +23,7 @@ from setools.typeattrquery import TypeAttributeQuery
+ from setools.typequery import TypeQuery
+ from setools.userquery import UserQuery
  
 -PROGNAME = "policycoreutils"
 +PROGNAME = "selinux-python"

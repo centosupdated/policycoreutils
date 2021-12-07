@@ -1,4 +1,4 @@
-From 23337de69ad667d909964ba82f47f5166903ff50 Mon Sep 17 00:00:00 2001
+From ec1b147076345478636de763ce5d4e8daa69afd6 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Fri, 30 Jul 2021 14:14:37 +0200
 Subject: [PATCH] Use SHA-2 instead of SHA-1

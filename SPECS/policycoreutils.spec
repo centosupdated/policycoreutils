@@ -1,7 +1,7 @@
 %global libauditver     3.0
-%global libsepolver     3.2-3
-%global libsemanagever  3.2-3
-%global libselinuxver   3.2-5
+%global libsepolver     3.3-1
+%global libsemanagever  3.3-1
+%global libselinuxver   3.3-1
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
@@ -10,11 +10,11 @@
 
 Summary: SELinux policy core utilities
 Name:    policycoreutils
-Version: 3.2
-Release: 8%{?dist}
+Version: 3.3
+Release: 1%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.2/selinux-3.2.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/selinux-3.3.tar.gz
 URL:     https://github.com/SELinuxProject/selinux
 Source13: system-config-selinux.png
 Source14: sepolicy-icons.tgz
@@ -28,36 +28,27 @@ Source21: python-po.tgz
 Source22: gui-po.tgz
 Source23: sandbox-po.tgz
 # https://github.com/fedora-selinux/selinux
-# $ git format-patch -N 3.2 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
+# $ git format-patch -N 3.3 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
 # $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
 # Patch list start
-Patch0001: 0001-policycoreutils-setfiles-do-not-create-useless-setfi.patch
-Patch0002: 0002-fixfiles-do-not-exclude-dev-and-run-in-C-mode.patch
-Patch0003: 0003-policycoreutils-silence-Wextra-semi-stmt-warning.patch
-Patch0004: 0004-policycoreutils-free-memory-on-lstat-failure-in-sest.patch
-Patch0005: 0005-policycoreutils-free-memory-of-allocated-context-in-.patch
-Patch0006: 0006-policycoreutils-free-memory-of-allocated-context-in-.patch
-Patch0007: 0007-sandbox-add-reset-to-Xephyr-as-it-works-better-with-.patch
-Patch0008: 0008-Fix-STANDARD_FILE_CONTEXT-section-in-man-pages.patch
-Patch0009: 0009-If-there-is-no-executable-we-don-t-want-to-print-a-p.patch
-Patch0010: 0010-Simplication-of-sepolicy-manpage-web-functionality.-.patch
-Patch0011: 0011-We-want-to-remove-the-trailing-newline-for-etc-syste.patch
-Patch0012: 0012-Fix-title-in-manpage.py-to-not-contain-online.patch
-Patch0013: 0013-Don-t-be-verbose-if-you-are-not-on-a-tty.patch
-Patch0014: 0014-sepolicy-Drop-old-interface-file_type_is_executable-.patch
-Patch0015: 0015-sepolicy-Another-small-optimization-for-mcs-types.patch
-Patch0016: 0016-Move-po-translation-files-into-the-right-sub-directo.patch
-Patch0017: 0017-Use-correct-gettext-domains-in-python-gui-sandbox.patch
-Patch0018: 0018-Initial-.pot-files-for-gui-python-sandbox.patch
-Patch0019: 0019-policycoreutils-setfiles-Improve-description-of-d-sw.patch
-Patch0020: 0020-sepolicy-generate-Handle-more-reserved-port-types.patch
-Patch0021: 0021-semodule-utils-Fix-RESOURCE_LEAK-coverity-scan-defec.patch
-Patch0022: 0022-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
-Patch0023: 0023-sepolicy-Fix-flake8-warnings-in-Fedora-only-code.patch
-Patch0024: 0024-Do-not-use-Python-slip.patch
-Patch0025: 0025-dbus-Use-GLib.MainLoop.patch
-Patch0026: 0026-Use-SHA-2-instead-of-SHA-1.patch
-Patch0027: 0027-python-sepolicy-Fix-COPY_PASTE_ERROR-CWE-398.patch
+Patch0001: 0001-sandbox-add-reset-to-Xephyr-as-it-works-better-with-.patch
+Patch0002: 0002-Fix-STANDARD_FILE_CONTEXT-section-in-man-pages.patch
+Patch0003: 0003-If-there-is-no-executable-we-don-t-want-to-print-a-p.patch
+Patch0004: 0004-Simplication-of-sepolicy-manpage-web-functionality.-.patch
+Patch0005: 0005-We-want-to-remove-the-trailing-newline-for-etc-syste.patch
+Patch0006: 0006-Fix-title-in-manpage.py-to-not-contain-online.patch
+Patch0007: 0007-Don-t-be-verbose-if-you-are-not-on-a-tty.patch
+Patch0008: 0008-sepolicy-Drop-old-interface-file_type_is_executable-.patch
+Patch0009: 0009-sepolicy-Another-small-optimization-for-mcs-types.patch
+Patch0010: 0010-Move-po-translation-files-into-the-right-sub-directo.patch
+Patch0011: 0011-Use-correct-gettext-domains-in-python-gui-sandbox.patch
+Patch0012: 0012-Initial-.pot-files-for-gui-python-sandbox.patch
+Patch0013: 0013-policycoreutils-setfiles-Improve-description-of-d-sw.patch
+Patch0014: 0014-sepolicy-generate-Handle-more-reserved-port-types.patch
+Patch0015: 0015-semodule-utils-Fix-RESOURCE_LEAK-coverity-scan-defec.patch
+Patch0016: 0016-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
+Patch0017: 0017-sepolicy-Fix-flake8-warnings-in-Fedora-only-code.patch
+Patch0018: 0018-Use-SHA-2-instead-of-SHA-1.patch
 # Patch list end
 
 Obsoletes: policycoreutils < 2.0.61-2
@@ -283,7 +274,7 @@ by python 3 in an SELinux environment.
 Summary: SELinux policy core policy devel utilities
 Requires: policycoreutils-python-utils = %{version}-%{release}
 Requires: /usr/bin/make dnf
-Requires: selinux-policy-devel
+Requires: (selinux-policy-devel if selinux-policy)
 
 %description devel
 The policycoreutils-devel package contains the management tools use to develop policy in an SELinux environment.
@@ -484,8 +475,17 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
-* Wed Sep 29 2021 Vit Mojzis <vmojzis@redhat.com> - 3.2-8
-- Update translations (#1962114)
+* Fri Oct 22 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-1
+- SELinux userspace 3.3 release
+
+* Mon Oct 11 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc3.1
+- SELinux userspace 3.3-rc3 release
+
+* Wed Sep 29 2021 Vit Mojzis <vmojzis@redhat.com> - 3.3-0.rc2.2
+- Update translations (#2003127)
+
+* Wed Sep 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-0.rc2.1
+- SELinux userspace 3.3-rc2 release
 
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 3.2-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
