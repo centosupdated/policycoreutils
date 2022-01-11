@@ -1,7 +1,7 @@
 %global libauditver     3.0
 %global libsepolver     3.3-1
 %global libsemanagever  3.3-1
-%global libselinuxver   3.3-1
+%global libselinuxver   3.3-2
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
@@ -11,7 +11,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 3.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/selinux-3.3.tar.gz
@@ -49,6 +49,10 @@ Patch0015: 0015-semodule-utils-Fix-RESOURCE_LEAK-coverity-scan-defec.patch
 Patch0016: 0016-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
 Patch0017: 0017-sepolicy-Fix-flake8-warnings-in-Fedora-only-code.patch
 Patch0018: 0018-Use-SHA-2-instead-of-SHA-1.patch
+Patch0019: 0019-setfiles-restorecon-support-parallel-relabeling.patch
+Patch0020: 0020-semodule-add-m-checksum-option.patch
+Patch0021: 0021-semodule-Fix-lang_ext-column-index.patch
+Patch0022: 0022-semodule-Don-t-forget-to-munmap-data.patch
 # Patch list end
 
 Obsoletes: policycoreutils < 2.0.61-2
@@ -475,6 +479,10 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Mon Nov 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-2
+- setfiles/restorecon: support parallel relabeling with -T <N> option
+- semodule: add -m | --checksum option
+
 * Fri Oct 22 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-1
 - SELinux userspace 3.3 release
 
