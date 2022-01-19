@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 17%{?dist}
+Release: 18%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -81,6 +81,7 @@ Patch0040: 0040-policycoreutils-setfiles-do-not-restrict-checks-agai.patch
 Patch0041: 0041-semodule-add-m-checksum-option.patch
 Patch0042: 0042-semodule-Fix-lang_ext-column-index.patch
 Patch0043: 0043-semodule-Don-t-forget-to-munmap-data.patch
+Patch0044: 0044-policycoreutils-Improve-error-message-when-selabel_o.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -520,6 +521,9 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Fri Jan 14 2022 Vit Mojzis <vmojzis@redhat.com> - 2.9-18
+- Improve error message when selabel_open fails (#1926511)
+
 * Tue Nov 30 2021 Petr Lautrbach <plautrba@redhat.com> - 2.9-17
 - semodule: add -m | --checksum option
 
