@@ -1,6 +1,6 @@
 %global libauditver     3.0
 %global libsepolver     3.3-1
-%global libsemanagever  3.3-1
+%global libsemanagever  3.3-2
 %global libselinuxver   3.3-2
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
@@ -11,7 +11,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 3.3
-Release: 2%{?dist}
+Release: 4.2%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/selinux-3.3.tar.gz
@@ -53,6 +53,9 @@ Patch0019: 0019-setfiles-restorecon-support-parallel-relabeling.patch
 Patch0020: 0020-semodule-add-m-checksum-option.patch
 Patch0021: 0021-semodule-Fix-lang_ext-column-index.patch
 Patch0022: 0022-semodule-Don-t-forget-to-munmap-data.patch
+Patch0023: 0023-semodule-libsemanage-move-module-hashing-into-libsem.patch
+Patch0024: 0024-semodule-add-command-line-option-to-detect-module-ch.patch
+Patch0025: 0025-policycoreutils-fixfiles-Use-parallel-relabeling.patch
 # Patch list end
 
 Obsoletes: policycoreutils < 2.0.61-2
@@ -479,6 +482,12 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Tue Feb 15 2022 Petr Lautrbach <plautrba@redhat.com> - 3.3-4.2
+- semodule: add command-line option to detect module changes
+
+* Mon Feb 14 2022 Petr Lautrbach <plautrba@redhat.com> - 3.3-3
+- fixfiles: Use parallel relabeling
+
 * Mon Nov 29 2021 Petr Lautrbach <plautrba@redhat.com> - 3.3-2
 - setfiles/restorecon: support parallel relabeling with -T <N> option
 - semodule: add -m | --checksum option
