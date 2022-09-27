@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 19%{?dist}
+Release: 20%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -84,6 +84,8 @@ Patch0043: 0043-semodule-Don-t-forget-to-munmap-data.patch
 Patch0044: 0044-policycoreutils-Improve-error-message-when-selabel_o.patch
 Patch0045: 0045-semodule-libsemanage-move-module-hashing-into-libsem.patch
 Patch0046: 0046-semodule-add-command-line-option-to-detect-module-ch.patch
+Patch0047: 0047-python-Split-semanage-import-into-two-transactions.patch
+Patch0048: 0048-semodule-rename-rebuild-if-modules-changed-to-refres.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -523,6 +525,11 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Thu Jul 07 2022 Vit Mojzis <vmojzis@redhat.com> - 2.9-20
+- python: Split "semanage import" into two transactions (#2063353)
+- semodule: rename --rebuild-if-modules-changed to --refresh (#2089802)
+- selinux-autorelabel: Do not force reboot (#2093133)
+
 * Thu Feb 17 2022 Vit Mojzis <vmojzis@redhat.com> - 2.9-19
 - semodule: move module hashing into libsemanage (requires libsemanage-2.9-7)
 - semodule: add command-line option to detect module changes (#2049189)
