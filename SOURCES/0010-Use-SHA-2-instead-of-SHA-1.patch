@@ -1,7 +1,8 @@
-From ec1b147076345478636de763ce5d4e8daa69afd6 Mon Sep 17 00:00:00 2001
+From 53d085d8d6edc05886d473e412a8025b7f8d9ce4 Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Fri, 30 Jul 2021 14:14:37 +0200
 Subject: [PATCH] Use SHA-2 instead of SHA-1
+Content-type: text/plain
 
 The use of SHA-1 in RHEL9 is deprecated
 ---
@@ -15,10 +16,10 @@ The use of SHA-1 in RHEL9 is deprecated
  7 files changed, 33 insertions(+), 33 deletions(-)
 
 diff --git a/policycoreutils/setfiles/restorecon.8 b/policycoreutils/setfiles/restorecon.8
-index 668486f66113..a8900f02b3f3 100644
+index e07db2c87dc4..dbd55ce7c512 100644
 --- a/policycoreutils/setfiles/restorecon.8
 +++ b/policycoreutils/setfiles/restorecon.8
-@@ -93,14 +93,14 @@ display usage information and exit.
+@@ -95,14 +95,14 @@ display usage information and exit.
  ignore files that do not exist.
  .TP
  .B \-I
@@ -36,7 +37,7 @@ index 668486f66113..a8900f02b3f3 100644
  enable usage of the
  .IR security.sehash
  extended attribute.
-@@ -191,7 +191,7 @@ the
+@@ -200,7 +200,7 @@ the
  .B \-D
  option to
  .B restorecon
@@ -45,7 +46,7 @@ index 668486f66113..a8900f02b3f3 100644
  attribute named
  .IR security.sehash
  on each directory specified in
-@@ -208,7 +208,7 @@ for further details.
+@@ -217,7 +217,7 @@ for further details.
  .sp
  The
  .B \-I
@@ -253,10 +254,10 @@ index 910101452625..7f2daa09191b 100644
  , и, при условии, что НЕ установлен параметр
  .B \-n
 diff --git a/policycoreutils/setfiles/setfiles.8 b/policycoreutils/setfiles/setfiles.8
-index 8e6c4ab94841..0692121f2f4d 100644
+index 19b59a2cc90d..bad9f37a9ac4 100644
 --- a/policycoreutils/setfiles/setfiles.8
 +++ b/policycoreutils/setfiles/setfiles.8
-@@ -85,14 +85,14 @@ display usage information and exit.
+@@ -87,14 +87,14 @@ display usage information and exit.
  ignore files that do not exist.
  .TP
  .B \-I
@@ -274,7 +275,7 @@ index 8e6c4ab94841..0692121f2f4d 100644
  enable usage of the
  .IR security.sehash
  extended attribute.
-@@ -230,7 +230,7 @@ the
+@@ -239,7 +239,7 @@ the
  .B \-D
  option to
  .B setfiles
@@ -283,7 +284,7 @@ index 8e6c4ab94841..0692121f2f4d 100644
  .B spec_file
  set in an extended attribute named
  .IR security.sehash
-@@ -251,7 +251,7 @@ for further details.
+@@ -260,7 +260,7 @@ for further details.
  .sp
  The
  .B \-I
@@ -293,5 +294,5 @@ index 8e6c4ab94841..0692121f2f4d 100644
  and provided the
  .B \-n
 -- 
-2.32.0
+2.35.1
 

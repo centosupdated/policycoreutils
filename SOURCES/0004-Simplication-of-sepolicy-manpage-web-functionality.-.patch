@@ -1,9 +1,10 @@
-From b954ff8379e03714f707daa85111f6bf2f265772 Mon Sep 17 00:00:00 2001
+From b180f7679c5e09535416f47d48afd0c0738f5fa9 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Thu, 19 Feb 2015 17:45:15 +0100
 Subject: [PATCH] Simplication of sepolicy-manpage web functionality.
  system_release is no longer hardcoded and it creates only index.html and html
  man pages in the directory for the system release.
+Content-type: text/plain
 
 ---
  python/sepolicy/sepolicy/__init__.py | 25 +++--------
@@ -11,7 +12,7 @@ Subject: [PATCH] Simplication of sepolicy-manpage web functionality.
  2 files changed, 13 insertions(+), 77 deletions(-)
 
 diff --git a/python/sepolicy/sepolicy/__init__.py b/python/sepolicy/sepolicy/__init__.py
-index e8654abbceb3..a2475d22547a 100644
+index 203ca25f4210..9447812b7450 100644
 --- a/python/sepolicy/sepolicy/__init__.py
 +++ b/python/sepolicy/sepolicy/__init__.py
 @@ -1225,27 +1225,14 @@ def boolean_desc(boolean):
@@ -49,7 +50,7 @@ index e8654abbceb3..a2475d22547a 100644
  
  def reinit():
 diff --git a/python/sepolicy/sepolicy/manpage.py b/python/sepolicy/sepolicy/manpage.py
-index 81333928d552..dc3e5207c57c 100755
+index ec8aa1cb94a2..c632d05dbb1b 100755
 --- a/python/sepolicy/sepolicy/manpage.py
 +++ b/python/sepolicy/sepolicy/manpage.py
 @@ -151,10 +151,6 @@ def prettyprint(f, trim):
@@ -165,5 +166,5 @@ index 81333928d552..dc3e5207c57c 100755
              if len(self.manpage_roles[letter]):
                  fd.write("""
 -- 
-2.32.0
+2.35.1
 

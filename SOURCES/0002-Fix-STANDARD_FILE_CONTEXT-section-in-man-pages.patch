@@ -1,7 +1,8 @@
-From 7a548cae4303f8429040ba6be67be182b7f9a943 Mon Sep 17 00:00:00 2001
+From 71a2f14767c0ec70c23ecce43d7cbc5404c95552 Mon Sep 17 00:00:00 2001
 From: Dan Walsh <dwalsh@redhat.com>
 Date: Mon, 21 Apr 2014 13:54:40 -0400
 Subject: [PATCH] Fix STANDARD_FILE_CONTEXT section in man pages
+Content-type: text/plain
 
 Signed-off-by: Miroslav Grepl <mgrepl@redhat.com>
 ---
@@ -9,7 +10,7 @@ Signed-off-by: Miroslav Grepl <mgrepl@redhat.com>
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/python/sepolicy/sepolicy/manpage.py b/python/sepolicy/sepolicy/manpage.py
-index 2f847abb87e2..dccd778ed4be 100755
+index 3e61e333193f..82338aeeef32 100755
 --- a/python/sepolicy/sepolicy/manpage.py
 +++ b/python/sepolicy/sepolicy/manpage.py
 @@ -737,10 +737,13 @@ Default Defined Ports:""")
@@ -42,5 +43,5 @@ index 2f847abb87e2..dccd778ed4be 100755
          self.fd.write(r"""
  .I The following file types are defined for %(domainname)s:
 -- 
-2.32.0
+2.35.1
 
