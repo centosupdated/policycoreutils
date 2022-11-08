@@ -63,7 +63,7 @@ relabel_selinux() {
         grub2-editenv - incr boot_indeterminate >/dev/null 2>&1
     fi
     sync
-    systemctl --force reboot
+    systemctl reboot
 }
 
 # Check to see if a full relabel is needed
