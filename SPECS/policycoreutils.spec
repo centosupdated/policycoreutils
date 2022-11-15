@@ -1,7 +1,7 @@
 %global libauditver     3.0
-%global libsepolver     3.3-1
-%global libsemanagever  3.3-2
-%global libselinuxver   3.3-2
+%global libsepolver     3.4-1
+%global libsemanagever  3.4-1
+%global libselinuxver   3.4-1
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
@@ -10,11 +10,11 @@
 
 Summary: SELinux policy core utilities
 Name:    policycoreutils
-Version: 3.3
-Release: 6%{?dist}
+Version: 3.4
+Release: 4%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/3.3/selinux-3.3.tar.gz
+Source0: https://github.com/SELinuxProject/selinux/releases/download/3.4/selinux-3.4.tar.gz
 URL:     https://github.com/SELinuxProject/selinux
 Source13: system-config-selinux.png
 Source14: sepolicy-icons.tgz
@@ -28,7 +28,7 @@ Source21: python-po.tgz
 Source22: gui-po.tgz
 Source23: sandbox-po.tgz
 # https://github.com/fedora-selinux/selinux
-# $ git format-patch -N 3.3 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
+# $ git format-patch -N 3.4 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
 # $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
 # Patch list start
 Patch0001: 0001-sandbox-add-reset-to-Xephyr-as-it-works-better-with-.patch
@@ -38,27 +38,14 @@ Patch0004: 0004-Simplication-of-sepolicy-manpage-web-functionality.-.patch
 Patch0005: 0005-We-want-to-remove-the-trailing-newline-for-etc-syste.patch
 Patch0006: 0006-Fix-title-in-manpage.py-to-not-contain-online.patch
 Patch0007: 0007-Don-t-be-verbose-if-you-are-not-on-a-tty.patch
-Patch0008: 0008-sepolicy-Drop-old-interface-file_type_is_executable-.patch
-Patch0009: 0009-sepolicy-Another-small-optimization-for-mcs-types.patch
-Patch0010: 0010-Move-po-translation-files-into-the-right-sub-directo.patch
-Patch0011: 0011-Use-correct-gettext-domains-in-python-gui-sandbox.patch
-Patch0012: 0012-Initial-.pot-files-for-gui-python-sandbox.patch
-Patch0013: 0013-policycoreutils-setfiles-Improve-description-of-d-sw.patch
-Patch0014: 0014-sepolicy-generate-Handle-more-reserved-port-types.patch
-Patch0015: 0015-semodule-utils-Fix-RESOURCE_LEAK-coverity-scan-defec.patch
-Patch0016: 0016-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
-Patch0017: 0017-sepolicy-Fix-flake8-warnings-in-Fedora-only-code.patch
-Patch0018: 0018-Use-SHA-2-instead-of-SHA-1.patch
-Patch0019: 0019-setfiles-restorecon-support-parallel-relabeling.patch
-Patch0020: 0020-semodule-add-m-checksum-option.patch
-Patch0021: 0021-semodule-Fix-lang_ext-column-index.patch
-Patch0022: 0022-semodule-Don-t-forget-to-munmap-data.patch
-Patch0023: 0023-semodule-libsemanage-move-module-hashing-into-libsem.patch
-Patch0024: 0024-semodule-add-command-line-option-to-detect-module-ch.patch
-Patch0025: 0025-policycoreutils-fixfiles-Use-parallel-relabeling.patch
-Patch0026: 0026-policycoreutils-Improve-error-message-when-selabel_o.patch
+Patch0008: 0008-sepolicy-generate-Handle-more-reserved-port-types.patch
+Patch0009: 0009-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
+Patch0010: 0010-Use-SHA-2-instead-of-SHA-1.patch
+Patch0011: 0011-sepolicy-Drop-old-interface-file_type_is_executable-.patch
+Patch0012: 0012-gettext-handle-unsupported-languages-properly.patch
+Patch0013: 0013-semodule-rename-rebuild-if-modules-changed-to-refres.patch
+Patch0014: 0014-python-Split-semanage-import-into-two-transactions.patch
 # Patch list end
-
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
 # initscripts < 9.66 shipped fedora-autorelabel services which are renamed to selinux-relabel
@@ -483,8 +470,21 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
-* Fri Mar 04 2022 Vit Mojzis <vmojzis@redhat.com> - 3.3-6
-- Update translations (#2017376)
+* Tue Sep 06 2022 Vit Mojzis <vmojzis@redhat.com> - 3.4-4
+- Update translations (#2062630)
+
+* Mon Aug  8 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-3
+- Run autorelabel in parallel by default
+  https://fedoraproject.org/wiki/Changes/SELinux_Parallel_Autorelabel
+
+* Mon Jul 18 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-2
+- gettext: handle unsupported languages properly (#2100378)
+- semodule: rename --rebuild-if-modules-changed to --refresh
+- python: Split "semanage import" into two transactions (#2063353)
+- selinux-autorelabel: Do not force reboot (#2093133)
+
+* Thu May 19 2022 Petr Lautrbach <plautrba@redhat.com> - 3.4-1
+- SELinux userspace 3.4 release
 
 * Tue Feb 15 2022 Petr Lautrbach <plautrba@redhat.com> - 3.3-4.2
 - semodule: add command-line option to detect module changes

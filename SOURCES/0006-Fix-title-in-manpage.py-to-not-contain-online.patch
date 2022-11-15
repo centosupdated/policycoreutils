@@ -1,14 +1,15 @@
-From a4d59dcce863a02895fe40e487176149f3a4ad5b Mon Sep 17 00:00:00 2001
+From 0bd28bc715034c644405d3c03f160d69ae710500 Mon Sep 17 00:00:00 2001
 From: Miroslav Grepl <mgrepl@redhat.com>
 Date: Fri, 20 Feb 2015 16:42:53 +0100
 Subject: [PATCH] Fix title in manpage.py to not contain 'online'.
+Content-type: text/plain
 
 ---
  python/sepolicy/sepolicy/manpage.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/python/sepolicy/sepolicy/manpage.py b/python/sepolicy/sepolicy/manpage.py
-index dc3e5207c57c..6420ebe2e08e 100755
+index c632d05dbb1b..3ae2f42b2fdf 100755
 --- a/python/sepolicy/sepolicy/manpage.py
 +++ b/python/sepolicy/sepolicy/manpage.py
 @@ -222,7 +222,7 @@ class HTMLManPages:
@@ -21,5 +22,5 @@ index dc3e5207c57c..6420ebe2e08e 100755
  <body>
  <h1>SELinux man pages for %s</h1>
 -- 
-2.32.0
+2.35.1
 

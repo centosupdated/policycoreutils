@@ -1,7 +1,7 @@
-e0c82a8693936806c4289f865712ba0e8fc94f91 SOURCES/gui-po.tgz
-c8279f87160e2ff16eb775287d529e5c49b19ae3 SOURCES/policycoreutils-po.tgz
-bca6372bd3e5b63e2b64ce4bf62a7b5934d933af SOURCES/python-po.tgz
-413495010fcab556e8ea9f226c67557a23cc1498 SOURCES/sandbox-po.tgz
-cdde8ef04ac354b2499fd2822acbd11fc27843c8 SOURCES/selinux-3.3.tar.gz
+f9342645227d02f617924de0bb0dbfa9c67ebb43 SOURCES/gui-po.tgz
+04e31eca7c25edb3a896637aba5b81b61d572995 SOURCES/policycoreutils-po.tgz
+2395f9e7d3a01715f103a04fed37468ba0d3da5a SOURCES/python-po.tgz
+65f89d944d50c59dd5a35453e9a94916db076b3d SOURCES/sandbox-po.tgz
+3c789c6783738e17f74221efa475cbb878183379 SOURCES/selinux-3.4.tar.gz
 d849fa76cc3ef4a26047d8a69fef3a55d2f3097f SOURCES/sepolicy-icons.tgz
 611a5d497efaddd45ec0dcc3e9b2e5b0f81ebc41 SOURCES/system-config-selinux.png
