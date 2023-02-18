@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 23%{?dist}
+Release: 24%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -529,6 +529,9 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Wed Feb 15 2023 Vit Mojzis <vmojzis@redhat.com> - 2.9-24
+- Update translations (#2124826)
+
 * Wed Feb 08 2023 Vit Mojzis <vmojzis@redhat.com> - 2.9-23
 - python/sepolicy: Cache conditional rule queries (#2155540)
 
