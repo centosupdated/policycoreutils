@@ -12,7 +12,7 @@
 Summary: SELinux policy core utilities
 Name:    policycoreutils
 Version: 2.9
-Release: 20%{?dist}
+Release: 24%{?dist}
 License: GPLv2
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/20190315/policycoreutils-2.9.tar.gz
@@ -86,6 +86,10 @@ Patch0045: 0045-semodule-libsemanage-move-module-hashing-into-libsem.patch
 Patch0046: 0046-semodule-add-command-line-option-to-detect-module-ch.patch
 Patch0047: 0047-python-Split-semanage-import-into-two-transactions.patch
 Patch0048: 0048-semodule-rename-rebuild-if-modules-changed-to-refres.patch
+Patch0049: 0049-python-Harden-tools-against-rogue-modules.patch
+Patch0050: 0050-python-Do-not-query-the-local-database-if-the-fconte.patch
+Patch0051: 0051-python-sepolicy-add-missing-booleans-to-man-pages.patch
+Patch0052: 0052-python-sepolicy-Cache-conditional-rule-queries.patch
 
 Obsoletes: policycoreutils < 2.0.61-2
 Conflicts: filesystem < 3, selinux-policy-base < 3.13.1-138
@@ -214,7 +218,7 @@ install -m 755 -p %{SOURCE15} %{buildroot}/%{_libexecdir}/selinux/
 pathfix.py -i "%{__python3} -Es" -p %{buildroot}%{python3_sitelib}
 
 # change /usr/bin/python to %%{__python3} in policycoreutils-python-utils
-pathfix.py -i "%{__python3} -Es" -p \
+pathfix.py -i "%{__python3} -EsI" -p \
     %{buildroot}%{_sbindir}/semanage \
     %{buildroot}%{_bindir}/chcat \
     %{buildroot}%{_bindir}/sandbox \
@@ -525,6 +529,20 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
+* Wed Feb 15 2023 Vit Mojzis <vmojzis@redhat.com> - 2.9-24
+- Update translations (#2124826)
+
+* Wed Feb 08 2023 Vit Mojzis <vmojzis@redhat.com> - 2.9-23
+- python/sepolicy: Cache conditional rule queries (#2155540)
+
+* Mon Jan 09 2023 Vit Mojzis <vmojzis@redhat.com> - 2.9-22
+- python/sepolicy: add missing booleans to man pages (#2155540)
+
+* Mon Dec 19 2022 Vit Mojzis <vmojzis@redhat.com> - 2.9-21.1
+- python: Harden tools against "rogue" modules (#2128976)
+- Update "pathfix" arguments to match ^^^ (#2128976)
+- python: Do not query the local database if the fcontext is non-local (#2124825)
+
 * Thu Jul 07 2022 Vit Mojzis <vmojzis@redhat.com> - 2.9-20
 - python: Split "semanage import" into two transactions (#2063353)
 - semodule: rename --rebuild-if-modules-changed to --refresh (#2089802)
